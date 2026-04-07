@@ -1,0 +1,183 @@
+console.log('main.js loaded');
+
+const studentForm = document.getElementById('studentForm');
+const adminForm = document.getElementById('adminForm');
+const forgotForm = document.getElementById('forgotForm');
+const alertBox = document.getElementById('alert');
+
+// Tab switching
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.form-tab').forEach(f => f.style.display = 'none');
+    this.classList.add('active');
+    const tab = this.dataset.tab;
+    if (tab === 'student') {
+      studentForm.style.display = 'block';
+    } else if (tab === 'admin') {
+      adminForm.style.display = 'block';
+    }
+  });
+});
+
+// Forgot password link
+document.getElementById('studentForgotBtn').addEventListener('click', (e) => {
+  e.preventDefault();
+  showForm(forgotForm);
+  document.getElementById('forgotRollNumber').value = '';
+  document.getElementById('forgotMessage').textContent = '';
+});
+
+// Submit forgot password
+document.getElementById('submitForgotBtn').addEventListener('click', async () => {
+  const rollNumber = document.getElementById('forgotRollNumber').value.trim();
+  
+  if (!rollNumber) {
+    showAlert('Please enter your roll number', 'error');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/auth/request-password-reset', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rollNumber })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      document.getElementById('forgotMessage').innerHTML = '<span style="color:#51cf66; font-size:14px;">✓ Request submitted to admin for approval!</span>';
+    } else {
+      document.getElementById('forgotMessage').innerHTML = `<span style="color:#ff6b6b;">✗ ${data.error}</span>`;
+    }
+  } catch (err) {
+    console.error('Error:', err);
+    showAlert('Network error', 'error');
+  }
+});
+
+// Check status button
+document.getElementById('checkStatusBtn').addEventListener('click', async () => {
+  const rollNumber = document.getElementById('forgotRollNumber').value.trim();
+
+  if (!rollNumber) {
+    showAlert('Please enter your roll number', 'error');
+    return;
+  }
+
+  try {
+    const res = await fetch(`/api/auth/check-reset-status/${rollNumber}`);
+    const data = await res.json();
+
+    if (data.success && data.status === 'approved') {
+      window.location.href = `/reset-password.html?token=${data.resetToken}`;
+    } else if (data.success && data.status === 'pending') {
+      document.getElementById('forgotMessage').innerHTML = '<span style="color:#667eea; font-size:14px;">⏳ Status: PENDING - Waiting for admin approval...</span>';
+    } else {
+      document.getElementById('forgotMessage').innerHTML = '<span style="color:#ff6b6b;">✗ No reset request found. Submit one first!</span>';
+    }
+  } catch (err) {
+    console.error('Error:', err);
+    showAlert('Network error', 'error');
+  }
+});
+
+// Back buttons
+document.getElementById('backBtn1').addEventListener('click', backToLogin);
+
+// Student login - MODIFIED TO HANDLE PROFILE
+studentForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const rollNumber = document.getElementById('rollNumber').value.trim();
+  const password = document.getElementById('studentPassword').value;
+  
+  if (!rollNumber || !password) {
+    showAlert('Please enter roll number and password', 'error');
+    return;
+  }
+  
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ rollNumber, password })
+    });
+    const data = await res.json();
+    
+    if (data.success) {
+      // Check if profile needs to be completed
+      if (!data.profileComplete) {
+        showAlert('Please complete your profile', 'success');
+        setTimeout(() => {
+          window.location.href = `/profile-setup.html?rollNumber=${rollNumber}`;
+        }, 500);
+      } else {
+        showAlert('✓ Login successful!', 'success');
+        setTimeout(() => window.location.href = '/dashboard.html', 1000);
+      }
+    } else {
+      showAlert(data.error || 'Login failed', 'error');
+    }
+  } catch (err) {
+    console.error(err);
+    showAlert('Network error', 'error');
+  }
+});
+
+// Admin login
+adminForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPassword').value;
+  
+  if (!email || !password) {
+    showAlert('Please enter email and password', 'error');
+    return;
+  }
+  
+  try {
+    const res = await fetch('/api/auth/admin-login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    
+    if (data.success) {
+      showAlert('✓ Login successful!', 'success');
+      setTimeout(() => window.location.href = '/admin.html', 1000);
+    } else {
+      showAlert(data.error || 'Login failed', 'error');
+    }
+  } catch (err) {
+    console.error(err);
+    showAlert('Network error', 'error');
+  }
+});
+
+function showForm(form) {
+  document.querySelectorAll('.form-tab').forEach(f => f.style.display = 'none');
+  form.style.display = 'block';
+}
+
+function backToLogin() {
+  document.querySelectorAll('.form-tab').forEach(f => f.style.display = 'none');
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  studentForm.style.display = 'block';
+  document.querySelector('[data-tab="student"]').classList.add('active');
+}
+
+function showAlert(message, type) {
+  alertBox.textContent = message;
+  alertBox.className = `alert ${type}`;
+  alertBox.style.display = 'block';
+  
+  if (type === 'error') {
+    setTimeout(() => {
+      alertBox.style.display = 'none';
+    }, 5000);
+  }
+}

@@ -1,0 +1,1192 @@
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+ReferenceError: app is not defined
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/api/registrations.js:86:3)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at Hook._require.Module.require (/usr/lib/nodejs18/lib/node_modules/pm2/node_modules/require-in-the-middle/index.js:101:39)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/opt/apps/agni-event-portal/backend/server.js:47:1)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+❌ Database error: Error: Table 'agni_event_db.password_resets' doesn't exist
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at Connection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_NO_SUCH_TABLE',
+  errno: 1146,
+  sqlState: '42S02',
+  sqlMessage: "Table 'agni_event_db.password_resets' doesn't exist",
+  sql: 'SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '       FROM password_resets pr\n' +
+    '       LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '       ORDER BY pr.requested_at DESC'
+}
+Error: read ECONNRESET
+    at TCP.onStreamRead (node:internal/stream_base_commons:217:20) {
+  errno: -104,
+  code: 'ECONNRESET',
+  syscall: 'read',
+  fatal: true
+}
+❌ FULL ERROR: Error: Duplicate entry 'lingsrirammurugan6@gmail.com' for key 'email'
+    at PromisePool.query (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/promise/pool.js:36:22)
+    at /opt/apps/agni-event-portal/backend/api/auth.js:101:45 {
+  code: 'ER_DUP_ENTRY',
+  errno: 1062,
+  sql: 'UPDATE users SET\n' +
+    "          full_name = 'Lingsriram.V',\n" +
+    "          department = 'ECE',\n" +
+    "          email = 'lingsrirammurugan6@gmail.com',\n" +
+    "          phone_number = '8838221139',\n" +
+    "          joining_year = '2025',\n" +
+    "          ending_year = '2026',\n" +
+    "          password_hash = '$2b$10$BDCx..27P0rO8DyAKST6B.uZ1kxFxyS2XgDYJWrZAIcjYNfcM6sBC',\n" +
+    '          profile_complete = 1\n' +
+    '         WHERE user_id = 27',
+  sqlState: '23000',
+  sqlMessage: "Duplicate entry 'lingsrirammurugan6@gmail.com' for key 'email'"
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Database error: Error: Unknown column 'pr.reset_id' in 'field list'
+    at Packet.asError (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packets/packet.js:788:17)
+    at Query.execute (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/commands/command.js:29:26)
+    at PoolConnection.handlePacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:552:34)
+    at PacketParser.onPacket (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:102:12)
+    at PacketParser.executeStart (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/base/connection.js:109:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10) {
+  code: 'ER_BAD_FIELD_ERROR',
+  errno: 1054,
+  sqlState: '42S22',
+  sqlMessage: "Unknown column 'pr.reset_id' in 'field list'",
+  sql: '\n' +
+    '      SELECT \n' +
+    '        pr.reset_id,\n' +
+    '        pr.user_id,\n' +
+    '        pr.roll_number,\n' +
+    '        pr.status,\n' +
+    '        pr.requested_at,\n' +
+    '        pr.reset_token,\n' +
+    '        u.full_name\n' +
+    '      FROM password_reset_requests pr\n' +
+    '      LEFT JOIN users u ON pr.user_id = u.user_id\n' +
+    '      ORDER BY pr.requested_at DESC\n' +
+    '    '
+}
+❌ Setup error: Error: Duplicate entry 'lingsrirammurugan6@gmail.com' for key 'email'
+    at PromisePool.query (/opt/apps/agni-event-portal/backend/node_modules/mysql2/lib/promise/pool.js:36:22)
+    at /opt/apps/agni-event-portal/backend/api/auth.js:71:28 {
+  code: 'ER_DUP_ENTRY',
+  errno: 1062,
+  sql: 'UPDATE users SET\n' +
+    "          full_name = 'Thava Selvan E', department = 'ECE', email = 'lingsrirammurugan6@gmail.com',\n" +
+    "          phone_number = '2222222222', joining_year = '2025', ending_year = '2029',\n" +
+    "          current_year = 2, password_hash = '$2b$10$/wuhfyoHjjYfvgQW3COGU.duAAdKGLh07GI0CzQnwDel5yA5PyarS', profile_complete = 1\n" +
+    '         WHERE user_id = 58',
+  sqlState: '23000',
+  sqlMessage: "Duplicate entry 'lingsrirammurugan6@gmail.com' for key 'email'"
+}
+❌ Error: ReferenceError: pass_marks is not defined
+    at /opt/apps/agni-event-portal/backend/api/quiz.js:69:57
+    at Layer.handle [as handle_request] (/opt/apps/agni-event-portal/backend/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/apps/agni-event-portal/backend/node_modules/express/lib/router/route.js:149:13)
+    at adminOnly (/opt/apps/agni-event-portal/backend/api/quiz.js:8:5)
+    at Layer.handle [as handle_request] (/opt/apps/agni-event-portal/backend/node_modules/express/lib/router/layer.js:95:5)
+    at next (/opt/apps/agni-event-portal/backend/node_modules/express/lib/router/route.js:149:13)
+    at Route.dispatch (/opt/apps/agni-event-portal/backend/node_modules/express/lib/router/route.js:119:3)
+    at Layer.handle [as handle_request] (/opt/apps/agni-event-portal/backend/node_modules/express/lib/router/layer.js:95:5)
+    at /opt/apps/agni-event-portal/backend/node_modules/express/lib/router/index.js:284:15
+    at Function.process_params (/opt/apps/agni-event-portal/backend/node_modules/express/lib/router/index.js:346:12)

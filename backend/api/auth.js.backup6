@@ -1,0 +1,143 @@
+const bcrypt = require('bcrypt');
+
+module.exports = (app, pool) => {
+
+  console.log('Loading auth routes...');
+
+  // =====================
+  // CHECK USER
+  // =====================
+  app.post('/api/auth/check-user', (req, res) => {
+    const { rollNumber } = req.body;
+
+    pool.query(
+      'SELECT user_id, password_hash FROM users WHERE roll_number = ?',
+      [rollNumber],
+      (err, results) => {
+        if (err) return res.status(500).json({ error: err.message });
+
+        if (!results.length) {
+          return res.json({ exists: false, hasPassword: false });
+        }
+
+        res.json({
+          exists: true,
+          hasPassword: !!results[0].password_hash
+        });
+      }
+    );
+  });
+
+  // =====================
+  // LOGIN
+  // =====================
+  app.post('/api/auth/login', (req, res) => {
+    const { rollNumber, password } = req.body;
+
+    pool.query(
+      'SELECT user_id, password_hash FROM users WHERE roll_number = ?',
+      [rollNumber],
+      (err, results) => {
+
+        if (err) return res.status(500).json({ error: err.message });
+        if (!results.length) return res.status(401).json({ error: 'Invalid credentials' });
+
+        const user = results[0];
+
+        if (!user.password_hash) {
+          req.session.userId = user.user_id;
+          return res.json({ success: true, firstTimeUser: true });
+        }
+
+        bcrypt.compare(password, user.password_hash, (err, match) => {
+          if (!match) return res.status(401).json({ error: 'Invalid credentials' });
+
+          req.session.userId = user.user_id;
+          res.json({ success: true });
+        });
+      }
+    );
+  });
+
+  // =====================
+  // 🔥 FIRST TIME SETUP (FINAL FIX)
+  // =====================
+  app.post('/api/auth/first-time-setup', async (req, res) => {
+
+    try {
+      const {
+        rollNumber,
+        fullName,
+        department,
+        email,
+        phoneNumber,
+        joiningYear,
+        endingYear,
+        password
+      } = req.body;
+
+      console.log("Incoming setup:", req.body);
+
+      if (!rollNumber || !password) {
+        return res.status(400).json({ error: 'Missing required fields' });
+      }
+
+      // ✅ Get userId
+      const [users] = await pool.promise().query(
+        'SELECT user_id FROM users WHERE roll_number = ?',
+        [rollNumber]
+      );
+
+      if (!users.length) {
+        return res.status(404).json({ error: 'User not found' });
+      }
+
+      const userId = users[0].user_id;
+
+      // ✅ Hash password
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      // ✅ Update user
+      const [result] = await pool.promise().query(
+        `UPDATE users SET
+          full_name = ?,
+          department = ?,
+          email = ?,
+          phone_number = ?,
+          joining_year = ?,
+          ending_year = ?,
+          password_hash = ?,
+          profile_complete = 1
+         WHERE user_id = ?`,
+        [
+          fullName || null,
+          department || null,
+          email || null,
+          phoneNumber || null,
+          joiningYear || null,
+          endingYear || null,
+          hashedPassword,
+          userId
+        ]
+      );
+
+      console.log("Update result:", result);
+
+      res.json({ success: true });
+
+    } catch (err) {
+      console.error("❌ FULL ERROR:", err);
+      res.status(500).json({ error: err.message });
+    }
+
+  });
+
+  // =====================
+  // CHECK AUTH
+  // =====================
+  app.get('/api/auth/check', (req, res) => {
+    if (!req.session.userId) return res.json({ loggedIn: false });
+    res.json({ loggedIn: true });
+  });
+
+};

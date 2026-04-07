@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Agni College</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>🎓 Student Portal</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="openTab(event, 'events')">
+          <span class="icon">📅</span>
+          <span class="label">All Events</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openTab(event, 'my-events')">
+          <span class="icon">✓</span>
+          <span class="label">My Events</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openTab(event, 'profile')">
+          <span class="icon">👤</span>
+          <span class="label">Profile</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <h1 id="pageTitle">📅 All Events</h1>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-area">
+        <!-- All Events Tab -->
+        <div id="events-tab" class="tab-content active">
+          <!-- Search Bar -->
+          <div class="search-bar">
+            <input type="text" id="eventsSearch" placeholder="🔍 Search events...">
+          </div>
+          <div id="events-container" class="events-grid">
+            <p>Loading events...</p>
+          </div>
+        </div>
+
+        <!-- My Events Tab -->
+        <div id="my-events-tab" class="tab-content">
+          <!-- Search Bar -->
+          <div class="search-bar">
+            <input type="text" id="myEventsSearch" placeholder="🔍 Search my events...">
+          </div>
+          <div id="my-events-container" class="events-grid">
+            <p>Loading...</p>
+          </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profile-tab" class="tab-content">
+          <div class="profile-card">
+            <h2>My Profile</h2>
+            <div id="profile-content">Loading...</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="alert"></div>
+
+  <script src="js/session-timeout.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

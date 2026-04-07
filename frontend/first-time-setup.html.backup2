@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Registration — Agni College</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-page" style="padding: 2rem 1rem;">
+    <div class="login-box" style="max-width:520px;">
+
+      <div class="login-logo">
+        <div class="logo-circle">📋</div>
+        <h1>Complete Registration</h1>
+        <p>Set up your student account</p>
+      </div>
+
+      <div id="alert-area"></div>
+
+      <form id="setupForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="fullName" placeholder="Your full name" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Department</label>
+            <select id="department" required>
+              <option value="">Select...</option>
+              <option>CSE</option>
+              <option>ECE</option>
+              <option>EEE</option>
+              <option>ME</option>
+              <option>CE</option>
+              <option>IT</option>
+              <option>BT</option>
+              <option>MCA</option>
+              <option>MBA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phoneNumber" placeholder="10-digit number" maxlength="10" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Joining Year</label>
+            <input type="number" id="joiningYear" placeholder="e.g., 2022" min="2015" max="2030" required>
+          </div>
+          <div class="form-group">
+            <label>Graduation Year</label>
+            <input type="number" id="endingYear" placeholder="e.g., 2026" min="2015" max="2034" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>New Password</label>
+            <input type="password" id="password" placeholder="Min. 6 characters" required>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Repeat password" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="setupBtn">Complete Registration →</button>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    function showAlert(msg, type) {
+      const el = document.getElementById('alert-area');
+      el.innerHTML = `<div class="alert alert-${type}">${msg}</div>`;
+      if (type !== 'error') setTimeout(() => { el.innerHTML = ''; }, 4000);
+    }
+
+    // Verify session first
+    fetch('/api/auth/check', { credentials: 'include' })
+      .then(r => r.json())
+      .then(data => {
+        if (!data.loggedIn || data.userType !== 'student') {
+          window.location.href = '/index.html';
+        }
+      });
+
+    document.getElementById('setupForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById('setupBtn');
+
+      const fullName       = document.getElementById('fullName').value.trim();
+      const department     = document.getElementById('department').value;
+      const phoneNumber    = document.getElementById('phoneNumber').value.trim();
+      const email          = document.getElementById('email').value.trim();
+      const joiningYear    = document.getElementById('joiningYear').value;
+      const endingYear     = document.getElementById('endingYear').value;
+      const password       = document.getElementById('password').value;
+      const confirmPassword= document.getElementById('confirmPassword').value;
+
+      if (!fullName || !department || !phoneNumber || !email || !joiningYear || !endingYear || !password) {
+        return showAlert('All fields are required.', 'error');
+      }
+      if (!/^\d{10}$/.test(phoneNumber)) {
+        return showAlert('Phone number must be exactly 10 digits.', 'error');
+      }
+      if (password.length < 6) {
+        return showAlert('Password must be at least 6 characters.', 'error');
+      }
+      if (password !== confirmPassword) {
+        return showAlert('Passwords do not match.', 'error');
+      }
+
+      btn.textContent = 'Saving...';
+      btn.disabled = true;
+
+      try {
+        const res  = await fetch('/api/auth/first-time-setup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ fullName, department, email, phoneNumber, joiningYear, endingYear, password })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+          showAlert('✓ Registration complete! Redirecting...', 'success');
+          setTimeout(() => { window.location.href = '/dashboard.html'; }, 1200);
+        } else {
+          showAlert(data.error || 'Registration failed.', 'error');
+        }
+      } catch (err) {
+        showAlert('Connection error. Please try again.', 'error');
+      } finally {
+        btn.textContent = 'Complete Registration →';
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

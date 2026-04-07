@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agni College of Technology — Events Portal</title>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --primary:#1a4f9f;--primary-dark:#0f3270;--primary-light:#2e6fd4;--accent:#4a90d9;
+      --bg:#e8edf5;--bg-card:#eef1f8;--text-primary:#1a2a4a;--text-secondary:#4a6080;--text-muted:#8a9bb5;
+      --success:#1a7a4a;--success-bg:#e8f5ee;--error:#c0392b;--error-bg:#fdecea;--warning:#b07d0a;--warning-bg:#fef9e7;
+      --shadow-out:6px 6px 14px #c5cad8,-6px -6px 14px #ffffff;
+      --shadow-in:inset 4px 4px 10px #c5cad8,inset -4px -4px 10px #ffffff;
+      --shadow-sm:3px 3px 8px #c5cad8,-3px -3px 8px #ffffff;
+      --radius:14px;--radius-sm:8px;--transition:all .25s ease;
+    }
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text-primary);min-height:100vh;}
+    ::-webkit-scrollbar{width:6px;} ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:10px;}
+
+    /* NAV */
+    nav{background:var(--bg-card);box-shadow:0 2px 16px rgba(26,79,159,.1);padding:.9rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+    .nav-brand{display:flex;align-items:center;gap:12px;}
+    .nav-logo{width:48px;height:48px;border-radius:50%;overflow:hidden;box-shadow:var(--shadow-sm);flex-shrink:0;}
+    .nav-logo img{width:100%;height:100%;object-fit:cover;}
+    .nav-brand-text h1{font-size:1rem;color:var(--primary);font-weight:700;line-height:1.2;}
+    .nav-brand-text p{font-size:11px;color:var(--text-muted);}
+    .nav-right{display:flex;align-items:center;gap:10px;}
+    .btn-nav{padding:9px 18px;border-radius:var(--radius-sm);border:none;font-size:13px;font-weight:600;cursor:pointer;transition:var(--transition);text-decoration:none;display:inline-flex;align-items:center;gap:6px;}
+    .btn-nav-outline{background:var(--bg-card);color:var(--primary);box-shadow:var(--shadow-sm);}
+    .btn-nav-outline:hover{box-shadow:var(--shadow-out);}
+    .btn-nav-primary{background:linear-gradient(135deg,var(--primary-light),var(--primary-dark));color:#fff;box-shadow:4px 4px 10px #b8c1d4,-2px -2px 6px #ffffff;}
+    .btn-nav-primary:hover{transform:translateY(-1px);}
+
+    /* HERO */
+    .hero{background:linear-gradient(135deg,var(--primary-dark) 0%,var(--primary) 50%,var(--primary-light) 100%);padding:4rem 2rem 3rem;color:#fff;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+    .hero-content{position:relative;max-width:700px;margin:0 auto;text-align:center;}
+    .hero-logo{width:90px;height:90px;border-radius:50%;overflow:hidden;margin:0 auto 1rem;box-shadow:0 4px 20px rgba(0,0,0,.3);border:3px solid rgba(255,255,255,.3);}
+    .hero-logo img{width:100%;height:100%;object-fit:cover;}
+    .hero h2{font-size:2rem;font-weight:800;margin-bottom:.5rem;text-shadow:0 2px 8px rgba(0,0,0,.2);}
+    .hero-subtitle{font-size:.95rem;opacity:.9;margin-bottom:.5rem;}
+    .hero-tagline{font-size:.85rem;opacity:.75;margin-bottom:1.5rem;}
+    .hero-stat{text-align:center;}
+    .hero-stat .num{font-size:1.8rem;font-weight:800;}
+    .hero-stat .lbl{font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:1px;}
+
+    /* EVENTS */
+    .events-section{max-width:1200px;margin:0 auto;padding:2rem 1.5rem;}
+    .section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:10px;}
+    .section-header h2{font-size:1.3rem;color:var(--primary);}
+    .search-bar{display:flex;align-items:center;gap:10px;background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow-in);padding:.5rem .8rem;min-width:260px;}
+    .search-bar input{border:none;background:none;outline:none;font-size:14px;color:var(--text-primary);flex:1;}
+    .search-bar input::placeholder{color:var(--text-muted);}
+
+    /* EVENT CARDS */
+    .events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
+    .event-card{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow-out);padding:1.4rem;transition:var(--transition);display:flex;flex-direction:column;gap:10px;}
+    .event-card:hover{transform:translateY(-4px);box-shadow:8px 8px 20px #bec5d4,-4px -4px 14px #ffffff;}
+    .event-card-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;background:#e8f0fd;color:var(--primary);width:fit-content;}
+    .event-card-title{font-size:1.05rem;font-weight:700;color:var(--text-primary);}
+    .event-card-desc{font-size:13px;color:var(--text-muted);line-height:1.5;}
+    .event-meta-item{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text-secondary);}
+    .event-meta-icon{width:18px;text-align:center;}
+    .capacity-bar-wrap{margin-top:4px;}
+    .capacity-bar{height:6px;background:rgba(26,79,159,.1);border-radius:999px;overflow:hidden;}
+    .capacity-fill{height:100%;border-radius:999px;transition:width .4s ease;}
+    .capacity-text{font-size:11px;color:var(--text-muted);margin-top:3px;}
+    .event-card-footer{margin-top:auto;padding-top:10px;border-top:1px solid rgba(26,79,159,.08);}
+    .btn-register{width:100%;padding:11px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--primary-light),var(--primary-dark));color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);box-shadow:4px 4px 10px #b8c1d4,-2px -2px 6px #ffffff;}
+    .btn-register:hover{transform:translateY(-1px);}
+    .btn-register:disabled{opacity:.6;cursor:not-allowed;transform:none;background:#999;}
+
+    .empty-state{text-align:center;padding:4rem 1rem;color:var(--text-muted);}
+    .empty-state .empty-icon{font-size:3.5rem;margin-bottom:1rem;}
+
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,20,50,.45);z-index:1000;align-items:center;justify-content:center;padding:1rem;}
+    .modal-overlay.active{display:flex;}
+    .modal-box{background:var(--bg-card);border-radius:20px;box-shadow:0 20px 60px rgba(10,20,50,.3);padding:2rem;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;animation:modalIn .25s ease;}
+    @keyframes modalIn{from{transform:translateY(-20px) scale(.97);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.2rem;padding-bottom:.8rem;border-bottom:1px solid rgba(26,79,159,.12);}
+    .modal-header h2{font-size:1.1rem;color:var(--primary);}
+    .modal-close{background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--text-muted);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:var(--transition);}
+    .modal-close:hover{background:var(--bg);color:var(--error);}
+    .choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1rem 0;}
+    .choice-card{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow-out);padding:1.3rem 1rem;text-align:center;cursor:pointer;border:2px solid transparent;transition:var(--transition);}
+    .choice-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .choice-icon{font-size:2rem;margin-bottom:.5rem;}
+    .choice-card h3{font-size:.95rem;color:var(--primary);font-weight:700;}
+    .choice-card p{font-size:12px;color:var(--text-muted);margin-top:3px;}
+    .form-group{margin-bottom:1rem;}
+    .form-group label{display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px;}
+    .form-group input,.form-group select{width:100%;padding:10px 13px;border:none;border-radius:var(--radius-sm);background:var(--bg-card);box-shadow:var(--shadow-in);color:var(--text-primary);font-size:14px;outline:none;transition:var(--transition);}
+    .form-group input:focus,.form-group select:focus{box-shadow:var(--shadow-in),0 0 0 2px var(--accent);}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 18px;border-radius:var(--radius-sm);border:none;font-size:14px;font-weight:600;cursor:pointer;transition:var(--transition);width:100%;}
+    .btn-primary{background:linear-gradient(135deg,var(--primary-light),var(--primary-dark));color:#fff;box-shadow:4px 4px 10px #b8c1d4,-2px -2px 6px #ffffff;}
+    .btn-primary:hover{transform:translateY(-1px);}
+    .btn-primary:disabled{opacity:.7;cursor:not-allowed;transform:none;}
+    .btn-secondary{background:var(--bg-card);color:var(--text-secondary);box-shadow:var(--shadow-sm);margin-top:8px;}
+    .alert{padding:11px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;margin-bottom:1rem;border-left:4px solid;}
+    .alert-success{background:var(--success-bg);color:var(--success);border-color:var(--success);}
+    .alert-error{background:var(--error-bg);color:var(--error);border-color:var(--error);}
+    .ticket-card{background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:var(--radius);padding:1.5rem;color:#fff;text-align:center;box-shadow:0 8px 24px rgba(26,79,159,.35);margin:1rem 0;}
+    .ticket-id{font-size:1.2rem;font-weight:700;letter-spacing:2px;font-family:'Courier New',monospace;background:rgba(255,255,255,.15);padding:8px 16px;border-radius:8px;display:inline-block;margin:8px 0;}
+
+    footer{background:var(--bg-card);border-top:1px solid rgba(26,79,159,.08);text-align:center;padding:1.5rem;margin-top:3rem;font-size:13px;color:var(--text-muted);}
+    @media(max-width:600px){.hero h2{font-size:1.4rem;}.choice-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}nav{padding:.8rem 1rem;}.nav-brand-text p{display:none;}.events-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      <div class="nav-logo">
+        <img src="images/logo.png" alt="ACT Logo" onerror="this.parentElement.innerHTML='🎓'">
+      </div>
+      <div class="nav-brand-text">
+        <h1>Agni College of Technology</h1>
+        <p>Event Management Portal</p>
+      </div>
+    </div>
+    <div class="nav-right">
+      <a href="#events" class="btn-nav btn-nav-outline">📅 Events</a>
+      <a href="https://student.agniclg.hostwdsri.in/" class="btn-nav btn-nav-primary">🎓 Student Login</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-logo">
+        <img src="images/logo.png" alt="ACT Logo" onerror="this.style.display='none'">
+      </div>
+      <h2>Agni College of Technology</h2>
+      <p class="hero-subtitle">Event Management Portal</p>
+      <p class="hero-tagline">Discover &amp; Register for Events — Students and Guests welcome.</p>
+      <div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-top:1rem;">
+        <div class="hero-stat"><div class="num" id="heroEvents">—</div><div class="lbl">Events</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <div class="events-section" id="events">
+    <div class="section-header">
+      <h2>📅 Upcoming Events</h2>
+      <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search events..." oninput="filterEvents()">
+      </div>
+    </div>
+    <div class="events-grid" id="eventsGrid">
+      <div class="empty-state"><div class="empty-icon">⏳</div><p>Loading events...</p></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Agni College of Technology — Event Management Portal</p>
+    <p style="margin-top:6px;">
+      <a href="https://student.agniclg.hostwdsri.in/" style="color:var(--primary);text-decoration:none;">Student Portal</a> ·
+      <a href="https://admin.agniclg.hostwdsri.in/" style="color:var(--primary);text-decoration:none;">Admin Portal</a>
+    </p>
+  </footer>
+
+  <!-- CHOICE MODAL -->
+  <div class="modal-overlay" id="choiceModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>📝 Register for Event</h2>
+        <button class="modal-close" onclick="closeModal('choiceModal')">✕</button>
+      </div>
+      <p id="choiceEventName" style="font-weight:600;color:var(--primary);margin-bottom:.5rem;font-size:.95rem;"></p>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:.5rem;">Choose how you want to register:</p>
+      <div class="choice-grid">
+        <div class="choice-card" onclick="selectChoice('student')">
+          <div class="choice-icon">🎓</div>
+          <h3>Student</h3>
+          <p>I have a student account</p>
+        </div>
+        <div class="choice-card" onclick="selectChoice('guest')">
+          <div class="choice-icon">👤</div>
+          <h3>Guest</h3>
+          <p>External / visitor registration</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUEST MODAL -->
+  <div class="modal-overlay" id="guestModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>👤 Guest Registration</h2>
+        <button class="modal-close" onclick="closeModal('guestModal')">✕</button>
+      </div>
+      <p id="guestEventLabel" style="font-weight:600;color:var(--primary);margin-bottom:1rem;font-size:.9rem;"></p>
+      <div id="guest-alert"></div>
+      <form id="guestForm">
+        <div class="form-group"><label>Full Name *</label><input type="text" id="guestName" required></div>
+        <div class="form-row">
+          <div class="form-group"><label>Email *</label><input type="email" id="guestEmail" required></div>
+          <div class="form-group"><label>Phone *</label><input type="tel" id="guestPhone" maxlength="10" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>College *</label><input type="text" id="guestCollege" required></div>
+          <div class="form-group"><label>Department *</label>
+            <select id="guestDept" required>
+              <option value="">Select...</option>
+              <option>CSE</option><option>ECE</option><option>EEE</option>
+              <option>ME</option><option>CE</option><option>IT</option>
+              <option>BT</option><option>MCA</option><option>MBA</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="guestSubmitBtn">Register as Guest →</button>
+        <button type="button" class="btn btn-secondary" onclick="closeModal('guestModal');openModal('choiceModal');">← Back</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TICKET MODAL -->
+  <div class="modal-overlay" id="ticketModal">
+    <div class="modal-box" style="text-align:center;">
+      <div class="modal-header">
+        <h2>🎉 Registration Successful!</h2>
+        <button class="modal-close" onclick="closeModal('ticketModal')">✕</button>
+      </div>
+      <div class="ticket-card">
+        <div style="font-size:11px;opacity:.8;text-transform:uppercase;letter-spacing:1px;">Your Registration Token</div>
+        <div class="ticket-id" id="ticketToken">—</div>
+        <div id="ticketEventDisplay" style="font-size:.95rem;font-weight:600;margin-top:4px;">—</div>
+        <div id="ticketRegNum" style="font-size:12px;opacity:.8;margin-top:6px;"></div>
+      </div>
+      <p style="font-size:13px;color:var(--text-secondary);margin:.8rem 0 1.2rem;">📌 Note down this token. Show it at the event entrance.</p>
+      <button class="btn btn-primary" onclick="closeModal('ticketModal')">Done ✓</button>
+    </div>
+  </div>
+
+  <script>
+    let allEvents=[], currentEventId=null, currentEventName='';
+
+    function openModal(id){ document.getElementById(id).classList.add('active'); }
+    function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+    document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',function(e){ if(e.target===this) closeModal(this.id); }));
+
+    async function loadEvents(){
+      try{
+        const res=await fetch('/api/events');
+        const d=await res.json();
+        if(d.success){
+          allEvents=d.data;
+          renderEvents(allEvents);
+          document.getElementById('heroEvents').textContent=allEvents.length;
+        }
+      }catch{
+        document.getElementById('eventsGrid').innerHTML=`<div class="empty-state"><div class="empty-icon">⚠️</div><p>Failed to load events. Please refresh.</p></div>`;
+      }
+    }
+
+    function renderEvents(events){
+      const grid=document.getElementById('eventsGrid');
+      if(!events.length){ grid.innerHTML=`<div class="empty-state"><div class="empty-icon">📭</div><p>No events available right now.</p></div>`; return; }
+      grid.innerHTML=events.map(ev=>{
+        const cap=ev.max_capacity;
+        const reg=ev.registration_count||0;
+        const left=cap?cap-reg:null;
+        const full=cap&&left<=0;
+        const pct=cap?Math.min(100,Math.round(reg/cap*100)):0;
+        const barColor=pct>=90?'var(--error)':pct>=70?'var(--warning)':'var(--success)';
+        return `<div class="event-card">
+          <div class="event-card-badge">📅 ${formatDate(ev.event_date)}</div>
+          <div class="event-card-title">${ev.event_name}</div>
+          ${ev.event_description?`<div class="event-card-desc">${ev.event_description.substring(0,100)}${ev.event_description.length>100?'...':''}</div>`:''}
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="event-meta-item"><span class="event-meta-icon">🕐</span>${ev.event_time}</div>
+            <div class="event-meta-item"><span class="event-meta-icon">📍</span>${ev.venue||'Venue TBA'}</div>
+            ${ev.organizer?`<div class="event-meta-item"><span class="event-meta-icon">👤</span>${ev.organizer}</div>`:''}
+            ${cap?`<div class="capacity-bar-wrap">
+              <div class="capacity-bar"><div class="capacity-fill" style="width:${pct}%;background:${barColor};"></div></div>
+              <div class="capacity-text">${full?'<span style="color:var(--error);font-weight:600;">Event Full</span>':`<span style="color:${barColor};font-weight:600;">${left} spots left</span> of ${cap}`}</div>
+            </div>`:''}
+          </div>
+          <div class="event-card-footer">
+            <button class="btn-register" ${full?'disabled':''} onclick="${full?'':'openRegisterChoice('+ev.event_id+',\''+ev.event_name.replace(/'/g,"\\'")+'\')'}">${full?'Event Full':'Register for this Event →'}</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function filterEvents(){
+      const q=document.getElementById('searchInput').value.toLowerCase();
+      renderEvents(allEvents.filter(e=>e.event_name.toLowerCase().includes(q)||(e.venue||'').toLowerCase().includes(q)||(e.event_description||'').toLowerCase().includes(q)));
+    }
+
+    function openRegisterChoice(eventId,eventName){
+      currentEventId=eventId; currentEventName=eventName;
+      document.getElementById('choiceEventName').textContent=eventName;
+      openModal('choiceModal');
+    }
+
+    function selectChoice(type){
+      closeModal('choiceModal');
+      if(type==='student') window.location.href='https://student.agniclg.hostwdsri.in/';
+      else{ document.getElementById('guestEventLabel').textContent='📅 '+currentEventName; document.getElementById('guest-alert').innerHTML=''; document.getElementById('guestForm').reset(); openModal('guestModal'); }
+    }
+
+    document.getElementById('guestForm').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const btn=document.getElementById('guestSubmitBtn'), alertEl=document.getElementById('guest-alert');
+      const guest_name=document.getElementById('guestName').value.trim();
+      const guest_email=document.getElementById('guestEmail').value.trim();
+      const guest_phone=document.getElementById('guestPhone').value.trim();
+      const guest_college=document.getElementById('guestCollege').value.trim();
+      const guest_department=document.getElementById('guestDept').value;
+      if(!guest_name||!guest_email||!guest_phone||!guest_college||!guest_department){ alertEl.innerHTML=`<div class="alert alert-error">All fields are required.</div>`; return; }
+      if(!/^\d{10}$/.test(guest_phone)){ alertEl.innerHTML=`<div class="alert alert-error">Phone must be 10 digits.</div>`; return; }
+      btn.textContent='Registering...'; btn.disabled=true;
+      try{
+        const d=await fetch('/api/registrations/guest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({eventId:currentEventId,guest_name,guest_email,guest_phone,guest_college,guest_department})}).then(r=>r.json());
+        if(d.success){
+          closeModal('guestModal');
+          document.getElementById('ticketToken').textContent=d.token||'—';
+          document.getElementById('ticketEventDisplay').textContent=d.eventName||currentEventName;
+          document.getElementById('ticketRegNum').textContent=d.registrationNumber?`Registration #${d.registrationNumber}`:'';
+          openModal('ticketModal');
+          loadEvents(); // refresh capacity
+        }else{ alertEl.innerHTML=`<div class="alert alert-error">${d.error||'Registration failed.'}</div>`; }
+      }catch{ alertEl.innerHTML=`<div class="alert alert-error">Connection error.</div>`; }
+      finally{ btn.textContent='Register as Guest →'; btn.disabled=false; }
+    });
+
+    function formatDate(d){
+      if(!d) return '—';
+      const dt=new Date(d+'T00:00:00');
+      return dt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    }
+
+    loadEvents();
+  </script>
+</body>
+</html>

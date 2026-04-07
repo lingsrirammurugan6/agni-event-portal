@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login - Agni College</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 30px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      animation: slideDown 0.3s;
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .close-btn {
+      color: #999;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #000;
+    }
+
+    .auth-links {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #eee;
+    }
+
+    .auth-links p {
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .auth-links a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+
+    .auth-links a:hover {
+      color: #5568d3;
+      text-decoration: underline;
+    }
+
+    .btn-secondary {
+      background: #999;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background: #777;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-box">
+      <h1>Agni College</h1>
+      <h2>Student Portal</h2>
+
+      <div id="alert"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="studentForm">
+        <div class="form-group">
+          <label>Roll Number</label>
+          <input type="text" id="rollNumber" placeholder="e.g., 21ECE001" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="studentPassword" placeholder="Your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+
+      <div class="auth-links">
+        <p>
+          <a href="#" id="newUserBtn">🆕 New User? Register Here</a>
+        </p>
+        <p>
+          <a href="/password-reset-status.html">🔑 Forgot Password?</a>
+        </p>
+      </div>
+
+      <p style="text-align: center; margin-top: 20px; font-size: 13px;">
+        <a href="https://agniclg.hostwdsri.in/" style="color: #667eea; text-decoration: none;">← Back to Main Site</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- NEW USER VERIFICATION MODAL -->
+  <div id="newUserModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeNewUserModal()">&times;</span>
+      <h2 style="color: #667eea; margin-bottom: 20px; text-align: center;">New User Registration</h2>
+      
+      <form id="newUserForm">
+        <div class="form-group">
+          <label>Enter Your Roll Number</label>
+          <input type="text" id="newUserRollNumber" placeholder="e.g., 312825106001" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Verify & Continue</button>
+        <button type="button" class="btn btn-secondary" onclick="closeNewUserModal()" style="margin-top: 10px; width: 100%;">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/student-login.js"></script>
+</body>
+</html>

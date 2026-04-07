@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login — Agni College of Technology</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-box">
+    <div class="login-logo">
+      <div style="width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 10px;box-shadow:var(--shadow-out);">
+        <img src="/images/logo.png" alt="ACT Logo" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='🎓'">
+      </div>
+      <h1>Agni College of Technology</h1>
+      <p>Student Portal</p>
+    </div>
+    <div id="alert-area"></div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Roll Number</label>
+        <input type="text" id="rollNumber" placeholder="Enter your roll number" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">Login</button>
+    </form>
+    <div class="auth-links">
+      <a href="/first-time-setup.html">🆕 New User? Register Here</a>
+      <a href="/password-reset-status.html">🔑 Forgot Password?</a>
+      <a href="https://agniclg.hostwdsri.in/" style="color:var(--text-muted);font-size:12px;">← Back to Main Site</a>
+    </div>
+  </div>
+</div>
+<script>
+  fetch('/api/auth/check',{credentials:'include'}).then(r=>r.json()).then(d=>{
+    if(d.loggedIn&&d.userType==='student') window.location.href='/dashboard.html';
+  });
+  function showAlert(msg,type){ document.getElementById('alert-area').innerHTML=`<div class="alert alert-${type}">${msg}</div>`; }
+  document.getElementById('loginForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+    const rollNumber=document.getElementById('rollNumber').value.trim();
+    const password=document.getElementById('password').value;
+    const btn=document.getElementById('loginBtn');
+    if(!rollNumber||!password) return showAlert('Enter roll number and password.','error');
+    btn.textContent='Logging in...'; btn.disabled=true;
+    try{
+      const res=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({rollNumber,password})});
+      const data=await res.json();
+      if(data.success&&data.firstTimeUser) window.location.href='/first-time-setup.html';
+      else if(data.success) window.location.href='/dashboard.html';
+      else showAlert(data.error||'Login failed.','error');
+    }catch{ showAlert('Connection error.','error'); }
+    finally{ btn.textContent='Login'; btn.disabled=false; }
+  });
+</script>
+</body>
+</html>

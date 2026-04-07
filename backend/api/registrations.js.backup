@@ -1,0 +1,160 @@
+module.exports = (app, connection) => {
+  console.log('Loading registrations routes...');
+
+  function getNextSerialNumber(callback) {
+    connection.query(
+      'SELECT COALESCE(MAX(serial_number), 0) + 1 as next_serial FROM registrations',
+      (err, results) => {
+        if (err) {
+          callback(1);
+        } else {
+          callback(results[0].next_serial);
+        }
+      }
+    );
+  }
+
+  // =====================
+  // REGISTER FOR EVENT (Student)
+  // =====================
+  app.post('/api/registrations', (req, res) => {
+    console.log('POST /api/registrations');
+    
+    if (!req.session.userId || req.session.userType !== 'student') {
+      return res.status(403).json({ error: 'Student login required' });
+    }
+
+    const { eventId } = req.body;
+
+    if (!eventId) {
+      return res.status(400).json({ error: 'Event ID required' });
+    }
+
+    connection.query(
+      'SELECT * FROM registrations WHERE event_id = ? AND user_id = ?',
+      [eventId, req.session.userId],
+      (err, existing) => {
+        if (existing && existing.length > 0) {
+          return res.status(400).json({ error: 'Already registered for this event' });
+        }
+
+        getNextSerialNumber((serialNumber) => {
+          connection.query(
+            'INSERT INTO registrations (event_id, user_id, serial_number, registration_type, registered_at) VALUES (?, ?, ?, ?, NOW())',
+            [eventId, req.session.userId, serialNumber, 'student'],
+            (err, result) => {
+              if (err) {
+                console.error('❌ Database error:', err);
+                return res.status(500).json({ error: 'Registration failed' });
+              }
+
+              console.log('✓ Student registered for event:', eventId, 'Serial:', serialNumber);
+              res.json({ success: true, message: 'Registered successfully' });
+            }
+          );
+        });
+      }
+    );
+  });
+
+  // =====================
+  // GET MY REGISTRATIONS (Student)
+  // =====================
+  app.get('/api/registrations/my', (req, res) => {
+    console.log('GET /api/registrations/my');
+    
+    if (!req.session.userId || req.session.userType !== 'student') {
+      return res.status(403).json({ error: 'Student login required' });
+    }
+
+    connection.query(
+      `SELECT e.event_id, e.event_name, e.event_date, e.event_time, e.venue, r.registered_at
+       FROM registrations r
+       JOIN events e ON r.event_id = e.event_id
+       WHERE r.user_id = ?
+       ORDER BY e.event_date ASC`,
+      [req.session.userId],
+      (err, results) => {
+        if (err) {
+          console.error('❌ Database error:', err);
+          return res.status(500).json({ error: 'Database error' });
+        }
+
+        const formattedResults = results.map(event => ({
+          ...event,
+          event_date: event.event_date.toISOString().split('T')[0],
+          event_time: event.event_time.toString().substring(0, 5)
+        }));
+
+        console.log('✓ My registrations fetched:', results.length);
+        res.json({ success: true, data: formattedResults });
+      }
+    );
+  });
+
+  // =====================
+  // UNREGISTER FROM EVENT (Student)
+  // =====================
+  app.delete('/api/registrations/:eventId', (req, res) => {
+    console.log('DELETE /api/registrations/:eventId');
+    
+    if (!req.session.userId || req.session.userType !== 'student') {
+      return res.status(403).json({ error: 'Student login required' });
+    }
+
+    const { eventId } = req.params;
+
+    if (!eventId) {
+      return res.status(400).json({ error: 'Event ID required' });
+    }
+
+    connection.query(
+      'DELETE FROM registrations WHERE event_id = ? AND user_id = ?',
+      [eventId, req.session.userId],
+      (err, result) => {
+        if (err) {
+          console.error('❌ Database error:', err);
+          return res.status(500).json({ error: 'Unregistration failed' });
+        }
+
+        if (result.affectedRows === 0) {
+          return res.status(404).json({ error: 'Registration not found' });
+        }
+
+        console.log('✓ Student unregistered from event:', eventId);
+        res.json({ success: true, message: 'Unregistered successfully' });
+      }
+    );
+  });
+
+  // =====================
+  // GUEST REGISTRATION
+  // =====================
+  app.post('/api/registrations/guest', (req, res) => {
+    console.log('POST /api/registrations/guest');
+    
+    const { eventId, guest_name, guest_email, guest_phone, guest_college, guest_department } = req.body;
+
+    if (!eventId || !guest_name || !guest_email || !guest_phone) {
+      return res.status(400).json({ error: 'Missing required fields' });
+    }
+
+    getNextSerialNumber((serialNumber) => {
+      connection.query(
+        `INSERT INTO registrations 
+        (event_id, serial_number, guest_name, guest_email, guest_phone, guest_college, guest_department, registration_type, registered_at) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())`,
+        [eventId, serialNumber, guest_name, guest_email, guest_phone, guest_college, guest_department, 'guest'],
+        (err, result) => {
+          if (err) {
+            console.error('❌ Database error:', err);
+            return res.status(500).json({ error: 'Registration failed' });
+          }
+
+          console.log('✓ Guest registered for event:', eventId, 'Serial:', serialNumber);
+          res.json({ success: true, message: 'Guest registered successfully' });
+        }
+      );
+    });
+  });
+};

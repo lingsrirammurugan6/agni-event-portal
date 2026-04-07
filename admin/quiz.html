@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Management — Agni College of Technology</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-wrap">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div style="width:38px;height:38px;border-radius:50%;overflow:hidden;flex-shrink:0;">
+        <img src="/images/logo.png" alt="ACT" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='⚙️'">
+      </div>
+      <div>
+        <h2 style="font-size:.8rem;color:var(--primary);font-weight:700;line-height:1.3;">Agni College of Technology</h2>
+        <p style="font-size:11px;color:var(--text-muted);">Admin Portal</p>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item" onclick="window.location.href='/admin.html'"><span class="nav-icon">📅</span> Events</button>
+      <button class="nav-item" onclick="window.location.href='/admin.html?tab=registrations'"><span class="nav-icon">📝</span> Registrations</button>
+      <button class="nav-item" onclick="window.location.href='/admin.html?tab=resets'"><span class="nav-icon">🔑</span> Password Resets</button>
+      <button class="nav-item" onclick="window.location.href='/admin.html?tab=users'"><span class="nav-icon">👥</span> Users</button>
+      <button class="nav-item active" onclick="window.location.href='/quiz.html'"><span class="nav-icon">📋</span> Quizzes</button>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <h1 id="pageTitle">Quiz Management</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-chip" onclick="openModal('changePassModal')" style="cursor:pointer;">
+          <div class="avatar">A</div><span>Admin</span>
+        </div>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- QUIZ LIST VIEW -->
+      <div id="view-list">
+        <div class="toolbar">
+          <input class="search-input" type="text" placeholder="🔍 Search quizzes..." oninput="filterQuizzes(this.value)">
+          <button class="btn btn-primary" onclick="showCreateQuiz()">+ Create Quiz</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Title</th><th>Questions</th><th>Total Marks</th><th>Time Limit</th><th>Attempts</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="quizTableBody"><tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- CREATE / EDIT QUIZ VIEW -->
+      <div id="view-create" style="display:none;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;">
+          <button class="btn btn-secondary btn-sm" onclick="showList()" style="width:auto;">← Back</button>
+          <h2 id="createTitle" style="margin:0;color:var(--primary);">Create New Quiz</h2>
+        </div>
+        <div class="card" style="max-width:600px;margin-bottom:1.5rem;">
+          <div id="quiz-form-alert"></div>
+          <div class="form-group"><label>Quiz Title *</label><input type="text" id="qTitle" placeholder="e.g., Computer Networks Mid-Term"></div>
+          <div class="form-group"><label>Description</label><textarea id="qDesc" rows="3" placeholder="Brief description of this quiz..."></textarea></div>
+          <div class="form-group"><label>Time Limit (minutes)</label><input type="number" id="qTime" value="30" min="1" max="180"></div><div class="form-row"><div class="form-group"><label>Pass Marks</label><input type="number" id="qPass" value="0" min="0" placeholder="0 = no pass mark"></div><div class="form-group"><label>Note</label><p style="font-size:12px;color:var(--text-muted);padding-top:8px;">Set 0 to disable pass/fail grading</p></div></div>
+          <input type="hidden" id="editQuizId">
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" onclick="saveQuiz()" id="saveQuizBtn" style="width:auto;padding:10px 24px;">Save Quiz</button>
+            <button class="btn btn-secondary" onclick="showList()" style="width:auto;">Cancel</button>
+          </div>
+        </div>
+
+        <!-- QUESTIONS SECTION (shown after quiz saved) -->
+        <div id="questions-section" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+            <h2 style="margin:0;color:var(--primary);">Questions</h2>
+            <button class="btn btn-primary btn-sm" onclick="openAddQuestion()" style="width:auto;">+ Add Question</button>
+          </div>
+          <div id="questionsList"></div>
+          <div style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(26,79,159,.1);display:flex;gap:10px;align-items:center;">
+            <button class="btn btn-success" onclick="publishQuiz()" id="publishBtn" style="width:auto;padding:10px 24px;">Publish Quiz</button>
+            <span id="publishStatus" style="font-size:13px;color:var(--text-muted);"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS VIEW -->
+      <div id="view-results" style="display:none;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:1.2rem;">
+          <button class="btn btn-secondary btn-sm" onclick="showList()" style="width:auto;">← Back to Quizzes</button>
+          <h2 id="resultsTitle" style="margin:0;color:var(--primary);"></h2>
+        </div>
+        <div class="stats-row" style="max-width:600px;margin-bottom:1.5rem;">
+          <div class="stat-card"><div class="stat-num" id="rTotal">0</div><div class="stat-lbl">Attempts</div></div>
+          <div class="stat-card"><div class="stat-num" id="rAvg">0</div><div class="stat-lbl">Avg Score</div></div>
+          <div class="stat-card"><div class="stat-num" id="rTop">0</div><div class="stat-lbl">Top Score</div></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Rank</th><th>Student</th><th>Roll No</th><th>Dept</th><th>Score</th><th>%</th><th>Result</th><th>Time</th><th>Submitted</th></tr></thead>
+            <tbody id="resultsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- ADD / EDIT QUESTION MODAL -->
+<div class="modal-overlay" id="questionModal">
+  <div class="modal-box" style="max-width:560px;">
+    <div class="modal-header">
+      <h2 id="questionModalTitle">Add Question</h2>
+      <button class="modal-close" onclick="closeModal('questionModal')">✕</button>
+    </div>
+    <div id="question-modal-alert"></div>
+    <div class="form-group">
+      <label>Question *</label>
+      <textarea id="qText" rows="3" placeholder="Enter the question..." required></textarea>
+    </div>
+    <div class="form-group">
+      <label>Marks for this question</label>
+      <input type="number" id="qMarks" value="1" min="1" max="10">
+    </div>
+    <div style="margin-bottom:1rem;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <label style="font-size:12px;font-weight:600;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.5px;">Options (mark correct one)</label>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="addOptionRow()" style="width:auto;">+ Option</button>
+      </div>
+      <div id="optionsList"></div>
+    </div>
+    <input type="hidden" id="editQuestionId">
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="saveQuestion()" id="saveQBtn">Save Question</button>
+      <button class="btn btn-secondary" onclick="closeModal('questionModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SESSION WARNING -->
+<div class="session-warning" id="sessionWarning">
+  <div class="session-warning-box">
+    <div class="timer-ring" id="sessionTimer">120</div>
+    <h3 style="color:var(--error);margin-bottom:.5rem;">Session Expiring</h3>
+    <p style="color:var(--text-secondary);font-size:14px;margin-bottom:1rem;">No activity detected.</p>
+    <div class="session-btn-row">
+      <button class="btn btn-primary" onclick="extendSession()">Continue</button>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let allQuizzes = [], currentQuizId = null;
+const TIMEOUT_MS=10*60*1000, WARNING_MS=8*60*1000;
+let sessionHandle=null, warningHandle=null, countdownHandle=null;
+
+document.addEventListener('DOMContentLoaded', async function() {
+  var auth = await fetch('/api/auth/check',{credentials:'include'}).then(function(r){return r.json();});
+  if (!auth.loggedIn || auth.userType !== 'admin') { window.location.href='/index.html'; return; }
+  loadQuizzes();
+  startSessionTimer();
+  ['mousemove','keydown','click','scroll'].forEach(function(e){
+    document.addEventListener(e, resetSessionTimer, {passive:true});
+  });
+});
+
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('collapsed');
+  document.getElementById('mainContent').classList.toggle('expanded');
+}
+function openModal(id){ document.getElementById(id).classList.add('active'); }
+function closeModal(id){ document.getElementById(id).classList.remove('active'); }
+
+// ── VIEWS ──
+function showList(){ document.getElementById('view-list').style.display='block'; document.getElementById('view-create').style.display='none'; document.getElementById('view-results').style.display='none'; document.getElementById('pageTitle').textContent='Quiz Management'; loadQuizzes(); }
+function showCreate(){ document.getElementById('view-list').style.display='none'; document.getElementById('view-create').style.display='block'; document.getElementById('view-results').style.display='none'; }
+function showResults(){ document.getElementById('view-list').style.display='none'; document.getElementById('view-create').style.display='none'; document.getElementById('view-results').style.display='block'; }
+
+// ── LOAD QUIZZES ──
+async function loadQuizzes() {
+  try {
+    var d = await fetch('/api/admin/quizzes',{credentials:'include'}).then(function(r){return r.json();});
+    if (!d.success) return;
+    allQuizzes = d.data;
+    renderQuizzes(allQuizzes);
+  } catch(e) {}
+}
+
+function renderQuizzes(quizzes) {
+  var tbody = document.getElementById('quizTableBody');
+  if (!quizzes.length) { tbody.innerHTML='<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">📋</div><p>No quizzes yet. Create your first quiz!</p></div></td></tr>'; return; }
+  var html = '';
+  for (var i=0; i<quizzes.length; i++) {
+    var q = quizzes[i];
+    html += '<tr>';
+    html += '<td>' + (i+1) + '</td>';
+    html += '<td><strong>' + q.title + '</strong>' + (q.description ? '<br><span style="color:var(--text-muted);font-size:11px;">' + q.description.substring(0,50) + '</span>' : '') + '</td>';
+    html += '<td>' + q.question_count + '</td>';
+    html += '<td>' + q.total_marks + '</td>';
+    html += '<td>' + q.time_limit_mins + ' min</td>';
+    html += '<td>' + q.attempt_count + '</td>';
+    html += '<td>' + (q.is_published ? '<span class="badge badge-approved">Published</span>' : '<span class="badge badge-pending">Draft</span>') + '</td>';
+    html += '<td><div class="actions">';
+    html += '<button class="btn btn-primary btn-sm" onclick="editQuiz(' + q.quiz_id + ')">Edit</button>';
+    html += '<button class="btn btn-secondary btn-sm" onclick="viewResults(' + q.quiz_id + ',\'' + q.title.replace(/'/g,"\\'") + '\')">Results</button>';
+    html += '<button class="btn btn-danger btn-sm" onclick="deleteQuiz(' + q.quiz_id + ',\'' + q.title.replace(/'/g,"\\'") + '\')">Delete</button>';
+    html += '</div></td></tr>';
+  }
+  tbody.innerHTML = html;
+}
+
+function filterQuizzes(q) {
+  q = q.toLowerCase();
+  renderQuizzes(allQuizzes.filter(function(x){ return x.title.toLowerCase().includes(q); }));
+}
+
+// ── CREATE QUIZ ──
+function showCreateQuiz() {
+  document.getElementById('createTitle').textContent = 'Create New Quiz';
+  document.getElementById('qTitle').value = '';
+  document.getElementById('qDesc').value = '';
+  document.getElementById('qTime').value = '30';
+  document.getElementById('editQuizId').value = '';
+  document.getElementById('questions-section').style.display = 'none';
+  document.getElementById('quiz-form-alert').innerHTML = '';
+  currentQuizId = null;
+  showCreate();
+}
+
+async function editQuiz(id) {
+  try {
+    var d = await fetch('/api/admin/quizzes/'+id,{credentials:'include'}).then(function(r){return r.json();});
+    if (!d.success) return;
+    var quiz = d.data;
+    document.getElementById('createTitle').textContent = 'Edit Quiz';
+    document.getElementById('qTitle').value = quiz.title;
+    document.getElementById('qDesc').value = quiz.description || '';
+    document.getElementById('qTime').value = quiz.time_limit_mins;
+    document.getElementById('qPass').value = quiz.pass_marks || 0;
+    document.getElementById('editQuizId').value = quiz.quiz_id;
+    document.getElementById('quiz-form-alert').innerHTML = '';
+    currentQuizId = quiz.quiz_id;
+    document.getElementById('questions-section').style.display = 'block';
+    document.getElementById('publishBtn').textContent = quiz.is_published ? 'Unpublish Quiz' : 'Publish Quiz';
+    document.getElementById('publishStatus').textContent = quiz.is_published ? 'Currently published — students can see this' : 'Draft — not visible to students';
+    renderQuestionsList(quiz.questions || []);
+    showCreate();
+  } catch(e) {}
+}
+
+async function saveQuiz() {
+  var title = document.getElementById('qTitle').value.trim();
+  var desc  = document.getElementById('qDesc').value.trim();
+  var time  = document.getElementById('qTime').value;
+  var pass  = parseInt(document.getElementById('qPass').value) || 0;
+  var editId = document.getElementById('editQuizId').value;
+  var alertEl = document.getElementById('quiz-form-alert');
+  var btn = document.getElementById('saveQuizBtn');
+  if (!title) { alertEl.innerHTML = '<div class="alert alert-error">Title is required.</div>'; return; }
+  btn.textContent = 'Saving...'; btn.disabled = true;
+  try {
+    var url  = editId ? '/api/admin/quizzes/'+editId : '/api/admin/quizzes';
+    var method = editId ? 'PUT' : 'POST';
+    var d = await fetch(url,{method,headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({title,description:desc,time_limit_mins:parseInt(time),pass_marks:pass})}).then(function(r){return r.json();});
+    if (d.success) {
+      var qId = editId || d.quiz_id;
+      document.getElementById('editQuizId').value = qId;
+      currentQuizId = parseInt(qId);
+      alertEl.innerHTML = '<div class="alert alert-success">✓ Quiz saved!</div>';
+      setTimeout(function(){ alertEl.innerHTML=''; }, 1500);
+      document.getElementById('questions-section').style.display = 'block';
+      document.getElementById('publishBtn').textContent = 'Publish Quiz';
+      document.getElementById('publishStatus').textContent = 'Draft — not visible to students';
+      if (!editId) renderQuestionsList([]);
+    } else { alertEl.innerHTML = '<div class="alert alert-error">' + d.error + '</div>'; }
+  } catch(err) { alertEl.innerHTML = '<div class="alert alert-error">Connection error.</div>'; }
+  finally { btn.textContent = 'Save Quiz'; btn.disabled = false; }
+}
+
+async function publishQuiz() {
+  if (!currentQuizId) return;
+  var d = await fetch('/api/admin/quizzes/'+currentQuizId+'/toggle-publish',{method:'POST',credentials:'include'}).then(function(r){return r.json();});
+  if (d.success) {
+    var q = allQuizzes.find(function(x){ return x.quiz_id === currentQuizId; });
+    var nowPublished = q ? !q.is_published : true;
+    document.getElementById('publishBtn').textContent = nowPublished ? 'Unpublish Quiz' : 'Publish Quiz';
+    document.getElementById('publishStatus').textContent = nowPublished ? 'Published — students can see this' : 'Draft — not visible to students';
+    loadQuizzes();
+  } else { alert(d.error || 'Failed'); }
+}
+
+async function deleteQuiz(id, name) {
+  if (!confirm('Delete quiz "' + name + '"? All attempts and results will be lost.')) return;
+  var d = await fetch('/api/admin/quizzes/'+id,{method:'DELETE',credentials:'include'}).then(function(r){return r.json();});
+  if (d.success) loadQuizzes();
+  else alert(d.error || 'Failed to delete');
+}
+
+// ── QUESTIONS ──
+function renderQuestionsList(questions) {
+  var container = document.getElementById('questionsList');
+  if (!questions.length) { container.innerHTML = '<div class="empty-state" style="padding:2rem;"><div class="empty-icon" style="font-size:2rem;">❓</div><p>No questions yet. Add your first question.</p></div>'; return; }
+  var html = '';
+  for (var i=0; i<questions.length; i++) {
+    var q = questions[i];
+    html += '<div style="background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:1rem 1.2rem;margin-bottom:10px;">';
+    html += '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;">';
+    html += '<div style="flex:1;"><span style="font-size:12px;color:var(--text-muted);font-weight:600;">Q' + (i+1) + ' · ' + q.marks + ' mark' + (q.marks > 1 ? 's' : '') + '</span>';
+    html += '<p style="margin:4px 0 8px;font-size:14px;font-weight:600;color:var(--text-primary);">' + q.question_text + '</p>';
+    html += '<div style="display:flex;flex-wrap:wrap;gap:6px;">';
+    var opts = q.options || [];
+    for (var j=0; j<opts.length; j++) {
+      var o = opts[j];
+      html += '<span style="font-size:12px;padding:3px 10px;border-radius:999px;' + (o.is_correct ? 'background:var(--success-bg);color:var(--success);font-weight:600;' : 'background:var(--bg);color:var(--text-secondary);') + '">' + (o.is_correct ? '✓ ' : '') + o.option_text + '</span>';
+    }
+    html += '</div></div>';
+    html += '<div class="actions"><button class="btn btn-primary btn-sm" onclick="openEditQuestion(' + q.question_id + ')">Edit</button>';
+    html += '<button class="btn btn-danger btn-sm" onclick="deleteQuestion(' + q.question_id + ')">Delete</button></div></div></div>';
+  }
+  container.innerHTML = html;
+}
+
+function openAddQuestion() {
+  document.getElementById('questionModalTitle').textContent = 'Add Question';
+  document.getElementById('qText').value = '';
+  document.getElementById('qMarks').value = '1';
+  document.getElementById('editQuestionId').value = '';
+  document.getElementById('question-modal-alert').innerHTML = '';
+  document.getElementById('optionsList').innerHTML = '';
+  addOptionRow(); addOptionRow(); addOptionRow(); addOptionRow();
+  openModal('questionModal');
+}
+
+async function openEditQuestion(qid) {
+  try {
+    var d = await fetch('/api/admin/quizzes/'+currentQuizId,{credentials:'include'}).then(function(r){return r.json();});
+    if (!d.success) return;
+    var q = d.data.questions.find(function(x){ return x.question_id === qid; });
+    if (!q) return;
+    document.getElementById('questionModalTitle').textContent = 'Edit Question';
+    document.getElementById('qText').value = q.question_text;
+    document.getElementById('qMarks').value = q.marks;
+    document.getElementById('editQuestionId').value = q.question_id;
+    document.getElementById('question-modal-alert').innerHTML = '';
+    document.getElementById('optionsList').innerHTML = '';
+    for (var i=0; i<q.options.length; i++) {
+      addOptionRow(q.options[i].option_text, q.options[i].is_correct);
+    }
+    openModal('questionModal');
+  } catch(e) {}
+}
+
+function addOptionRow(text, isCorrect) {
+  var div = document.createElement('div');
+  div.style.cssText = 'display:flex;align-items:center;gap:8px;margin-bottom:8px;';
+  div.innerHTML = '<input type="radio" name="correctOpt" ' + (isCorrect ? 'checked' : '') + ' title="Mark as correct" style="flex-shrink:0;accent-color:var(--success);">' +
+    '<input type="text" placeholder="Option text..." value="' + (text||'') + '" style="flex:1;padding:8px 12px;border:none;border-radius:var(--radius-sm);background:var(--bg-card);box-shadow:var(--shadow-in);font-size:13px;outline:none;">' +
+    '<button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;color:var(--error);cursor:pointer;font-size:1rem;padding:4px;">✕</button>';
+  document.getElementById('optionsList').appendChild(div);
+}
+
+async function saveQuestion() {
+  var text  = document.getElementById('qText').value.trim();
+  var marks = parseInt(document.getElementById('qMarks').value) || 1;
+  var editQId = document.getElementById('editQuestionId').value;
+  var alertEl = document.getElementById('question-modal-alert');
+  var btn = document.getElementById('saveQBtn');
+  if (!text) { alertEl.innerHTML = '<div class="alert alert-error">Question text required.</div>'; return; }
+  if (!currentQuizId) { alertEl.innerHTML = '<div class="alert alert-error">Save the quiz first.</div>'; return; }
+
+  var rows = document.getElementById('optionsList').querySelectorAll('div');
+  var options = [];
+  var hasCorrect = false;
+  for (var i=0; i<rows.length; i++) {
+    var radio  = rows[i].querySelector('input[type=radio]');
+    var input  = rows[i].querySelector('input[type=text]');
+    if (!input || !input.value.trim()) continue;
+    var isCor = radio && radio.checked;
+    if (isCor) hasCorrect = true;
+    options.push({ option_text: input.value.trim(), is_correct: isCor });
+  }
+  if (options.length < 2) { alertEl.innerHTML = '<div class="alert alert-error">Add at least 2 options.</div>'; return; }
+  if (!hasCorrect) { alertEl.innerHTML = '<div class="alert alert-error">Select the correct answer.</div>'; return; }
+
+  btn.textContent = 'Saving...'; btn.disabled = true;
+  try {
+    var url    = editQId ? '/api/admin/questions/'+editQId : '/api/admin/quizzes/'+currentQuizId+'/questions';
+    var method = editQId ? 'PUT' : 'POST';
+    var d = await fetch(url,{method,headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({question_text:text,marks,options})}).then(function(r){return r.json();});
+    if (d.success) {
+      closeModal('questionModal');
+      var qd = await fetch('/api/admin/quizzes/'+currentQuizId,{credentials:'include'}).then(function(r){return r.json();});
+      if (qd.success) renderQuestionsList(qd.data.questions || []);
+    } else { alertEl.innerHTML = '<div class="alert alert-error">' + d.error + '</div>'; }
+  } catch(err) { alertEl.innerHTML = '<div class="alert alert-error">Connection error.</div>'; }
+  finally { btn.textContent = 'Save Question'; btn.disabled = false; }
+}
+
+async function deleteQuestion(qid) {
+  if (!confirm('Delete this question?')) return;
+  var d = await fetch('/api/admin/questions/'+qid,{method:'DELETE',credentials:'include'}).then(function(r){return r.json();});
+  if (d.success) {
+    var qd = await fetch('/api/admin/quizzes/'+currentQuizId,{credentials:'include'}).then(function(r){return r.json();});
+    if (qd.success) renderQuestionsList(qd.data.questions || []);
+  }
+}
+
+// ── RESULTS ──
+async function viewResults(id, title) {
+  document.getElementById('resultsTitle').textContent = title + ' — Results';
+  document.getElementById('pageTitle').textContent = 'Quiz Results';
+  showResults();
+  try {
+    var d = await fetch('/api/admin/quizzes/'+id+'/results',{credentials:'include'}).then(function(r){return r.json();});
+    if (!d.success) return;
+    var results = d.data;
+    document.getElementById('rTotal').textContent = results.length;
+    document.getElementById('resultsTitle').textContent = title + ' — Results (' + results.length + ' submission' + (results.length !== 1 ? 's' : '') + ')';
+    if (results.length) {
+      var avg = Math.round(results.reduce(function(s,r){ return s + r.score; }, 0) / results.length * 10) / 10;
+      document.getElementById('rAvg').textContent = avg;
+      document.getElementById('rTop').textContent = results[0].score;
+    }
+    var tbody = document.getElementById('resultsTableBody');
+    if (!results.length) { tbody.innerHTML = '<tr><td colspan="8"><div class="empty-state"><div class="empty-icon">📊</div><p>No submissions yet.</p></div></td></tr>'; return; }
+    var html = '';
+    var passMark = results.length > 0 ? (results[0].pass_marks || 0) : 0;
+    for (var i=0; i<results.length; i++) {
+      var r = results[i];
+      var rank = i + 1;
+      var pct = r.total_marks > 0 ? Math.round(r.score / r.total_marks * 100) : 0;
+      var mins = Math.floor(r.time_taken_secs / 60);
+      var secs = r.time_taken_secs % 60;
+      var rankLabel, rankColor;
+      if (rank === 1) { rankLabel = '🥇 1'; rankColor = '#b07d0a'; }
+      else if (rank === 2) { rankLabel = '🥈 2'; rankColor = '#4a6080'; }
+      else if (rank === 3) { rankLabel = '🥉 3'; rankColor = '#993c1d'; }
+      else { rankLabel = '#' + rank; rankColor = 'var(--text-secondary)'; }
+      var pm = passMark;
+      var passLabel = pm > 0 ? (r.score >= pm ? 'Pass' : 'Fail') : (pct >= 50 ? 'Pass' : 'Fail');
+      var passClass = passLabel === 'Pass' ? 'badge-approved' : 'badge-pending';
+      html += '<tr>';
+      html += '<td><strong style="color:' + rankColor + ';">' + rankLabel + '</strong><br><span style="font-size:10px;color:var(--text-muted);">of ' + results.length + '</span></td>';
+      html += '<td><strong>' + (r.full_name||'—') + '</strong></td>';
+      html += '<td><code style="font-size:12px;">' + (r.roll_number||'—') + '</code></td>';
+      html += '<td>' + (r.department||'—') + '</td>';
+      html += '<td><strong style="color:var(--primary);">' + r.score + '</strong><span style="color:var(--text-muted);">/' + r.total_marks + '</span>' + (pm > 0 ? '<br><span style="font-size:10px;color:var(--text-muted);">Pass: ' + pm + '</span>' : '') + '</td>';
+      html += '<td><span class="badge ' + (pct>=75?'badge-approved':pct>=50?'badge-student':'badge-pending') + '">' + pct + '%</span></td>';
+      html += '<td><span class="badge ' + passClass + '">' + passLabel + '</span></td>';
+      html += '<td>' + mins + 'm ' + secs + 's</td>';
+      html += '<td>' + formatDate(r.submitted_at) + '</td>';
+      html += '</tr>';
+    }
+    tbody.innerHTML = html;
+  } catch(e) {}
+}
+
+async function logout(){ await fetch('/api/auth/logout',{method:'POST',credentials:'include'}); window.location.href='/index.html'; }
+function startSessionTimer(){ clearTimeout(sessionHandle); clearTimeout(warningHandle); warningHandle=setTimeout(showSessionWarning,WARNING_MS); sessionHandle=setTimeout(function(){ logout(); },TIMEOUT_MS); }
+function resetSessionTimer(){ if(document.getElementById('sessionWarning').classList.contains('active')) return; startSessionTimer(); }
+function showSessionWarning(){ document.getElementById('sessionWarning').classList.add('active'); var secs=120; document.getElementById('sessionTimer').textContent=secs; countdownHandle=setInterval(function(){ secs--; document.getElementById('sessionTimer').textContent=secs; if(secs<=0){ clearInterval(countdownHandle); logout(); } },1000); }
+function extendSession(){ clearInterval(countdownHandle); document.getElementById('sessionWarning').classList.remove('active'); fetch('/api/auth/check',{credentials:'include'}); startSessionTimer(); }
+function formatDate(d){ if(!d) return '—'; var dt=new Date(d); return dt.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
+</script>
+</body>
+</html>

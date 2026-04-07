@@ -1,0 +1,46 @@
+const express = require('express');
+const mysql = require('mysql2');
+const session = require('express-session');
+const cors = require('cors');
+
+const app = express();
+
+// 🔥 REQUIRED for nginx proxy
+app.set('trust proxy', 1);
+
+app.use(express.json());
+
+// 🔥 CORS (allow cookies)
+app.use(cors({
+  origin: true,
+  credentials: true
+}));
+
+// 🔥 SESSION (FINAL FIX)
+app.use(session({
+  secret: 'agni-secret',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    secure: false,          // important behind nginx
+    httpOnly: true,
+    sameSite: 'lax',
+    maxAge: 1000 * 60 * 60  // 1 hour
+  }
+}));
+
+// DB
+const pool = mysql.createPool({
+  host: 'localhost',
+  user: 'agni_user',
+  password: '12345',
+  database: 'agni_event_db'
+});
+
+// Routes
+require('./api/auth')(app, pool);
+require('./api/admin')(app, pool);
+
+app.listen(3000, () => {
+  console.log('✓ Server running on port 3000');
+});

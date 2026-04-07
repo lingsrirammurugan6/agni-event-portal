@@ -1,0 +1,63 @@
+module.exports = (app, connection) => {
+  console.log('Loading student routes...');
+
+  // =====================
+  // GET STUDENT PROFILE
+  // =====================
+  app.get('/api/student/profile', (req, res) => {
+    console.log('GET /api/student/profile');
+    
+    if (!req.session.userId || req.session.userType !== 'student') {
+      return res.status(403).json({ error: 'Student login required' });
+    }
+
+    connection.query(
+      'SELECT user_id, roll_number, full_name, email, phone_number, department, joining_year, ending_year, current_year FROM users WHERE user_id = ?',
+      [req.session.userId],
+      (err, results) => {
+        if (err) {
+          console.error('❌ Database error:', err);
+          return res.status(500).json({ error: 'Database error' });
+        }
+
+        if (!results || results.length === 0) {
+          return res.status(404).json({ error: 'Student not found' });
+        }
+
+        console.log('✓ Profile fetched for user:', req.session.userId);
+        res.json({ success: true, data: results[0] });
+      }
+    );
+  });
+
+  // =====================
+  // UPDATE STUDENT PROFILE
+  // =====================
+  app.put('/api/student/profile', (req, res) => {
+    console.log('PUT /api/student/profile');
+    
+    if (!req.session.userId || req.session.userType !== 'student') {
+      return res.status(403).json({ error: 'Student login required' });
+    }
+
+    const { fullName, email, phoneNumber, department } = req.body;
+
+    if (!fullName || !email || !phoneNumber || !department) {
+      return res.status(400).json({ error: 'All fields required' });
+    }
+
+    connection.query(
+      'UPDATE users SET full_name = ?, email = ?, phone_number = ?, department = ? WHERE user_id = ?',
+      [fullName, email, phoneNumber, department, req.session.userId],
+      (err) => {
+        if (err) {
+          console.error('❌ Database error:', err);
+          return res.status(500).json({ error: 'Failed to update profile' });
+        }
+
+        console.log('✓ Profile updated for user:', req.session.userId);
+        res.json({ success: true, message: 'Profile updated' });
+      }
+    );
+  });
+};

@@ -1,0 +1,313 @@
+const crypto = require('crypto');
+
+module.exports = (app, pool) => {
+  console.log('Loading admin routes...');
+
+  // Auth middleware
+  function adminOnly(req, res, next) {
+    if (!req.session.userId || req.session.userType !== 'admin') {
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+    next();
+  }
+
+  // =====================
+  // GET ALL REGISTRATIONS
+  // =====================
+  app.get('/api/admin/registrations', adminOnly, (req, res) => {
+    console.log('GET /api/admin/registrations');
+
+    pool.query(
+      `SELECT
+        r.registration_id,
+        r.serial_number,
+        r.registration_token,
+        r.registration_count,
+        r.event_id,
+        r.user_id,
+        r.registration_type,
+        r.attended,
+        r.registered_at,
+        r.guest_name,
+        r.guest_email,
+        r.guest_phone,
+        r.guest_college,
+        r.guest_department,
+        e.event_name,
+        e.event_date,
+        e.event_time,
+        e.venue,
+        u.roll_number,
+        u.full_name,
+        u.email      AS student_email,
+        u.phone_number AS student_phone,
+        u.department AS student_department
+       FROM registrations r
+       LEFT JOIN events e ON r.event_id = e.event_id
+       LEFT JOIN users u ON r.user_id = u.user_id
+       ORDER BY r.registered_at DESC`,
+      (err, results) => {
+        if (err) {
+          console.error('❌ DB error:', err);
+          return res.status(500).json({ error: 'Database error' });
+        }
+
+        const data = results.map(r => ({
+          registration_id:    r.registration_id,
+          serial_number:      r.serial_number,
+          registration_token: r.registration_token,
+          event_id:           r.event_id,
+          event_name:         r.event_name,
+          event_date:         r.event_date ? r.event_date.toISOString().split('T')[0] : null,
+          event_time:         r.event_time ? r.event_time.toString().substring(0, 5) : null,
+          venue:              r.venue,
+          registration_type:  r.registration_type,
+          attended:           r.attended,
+          registered_at:      r.registered_at,
+          // Unified display fields (student or guest)
+          display_name:       r.registration_type === 'student' ? r.full_name    : r.guest_name,
+          display_email:      r.registration_type === 'student' ? r.student_email : r.guest_email,
+          display_phone:      r.registration_type === 'student' ? r.student_phone : r.guest_phone,
+          display_department: r.registration_type === 'student' ? r.student_department : r.guest_department,
+          // Student specific
+          roll_number:        r.roll_number,
+          // Guest specific
+          guest_name:         r.guest_name,
+          guest_email:        r.guest_email,
+          guest_phone:        r.guest_phone,
+          guest_college:      r.guest_college,
+          guest_department:   r.guest_department
+        }));
+
+        console.log('✓ Registrations fetched:', data.length);
+        res.json({ success: true, data });
+      }
+    );
+  });
+
+  // =====================
+  // MARK ATTENDED
+  // =====================
+  app.post('/api/admin/registrations/:id/attend', adminOnly, (req, res) => {
+    console.log('POST /api/admin/registrations/:id/attend');
+    const { id } = req.params;
+    const { attended } = req.body; // 1 or 0
+
+    pool.query(
+      'UPDATE registrations SET attended = ? WHERE registration_id = ?',
+      [attended ? 1 : 0, id],
+      (err, result) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+        if (result.affectedRows === 0) return res.status(404).json({ error: 'Registration not found' });
+        console.log('✓ Attendance updated for registration:', id, '→', attended);
+        res.json({ success: true, attended: attended ? 1 : 0 });
+      }
+    );
+  });
+
+  // =====================
+  // DELETE REGISTRATION
+  // =====================
+  app.delete('/api/admin/registrations/:id', adminOnly, (req, res) => {
+    console.log('DELETE /api/admin/registrations/:id');
+    const { id } = req.params;
+
+    pool.query(
+      'DELETE FROM registrations WHERE registration_id = ?',
+      [id],
+      (err, result) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+        if (result.affectedRows === 0) return res.status(404).json({ error: 'Registration not found' });
+        console.log('✓ Registration deleted:', id);
+        res.json({ success: true, message: 'Registration deleted' });
+      }
+    );
+  });
+
+  // =====================
+  // GET ALL USERS (with phone)
+  // =====================
+  app.get('/api/admin/users', adminOnly, (req, res) => {
+    console.log('GET /api/admin/users');
+
+    pool.query(
+      `SELECT
+        serial_number,
+        user_id,
+        roll_number,
+        full_name,
+        user_type,
+        department,
+        email,
+        phone_number,
+        joining_year,
+        ending_year,
+        current_year,
+        created_at
+       FROM users
+       ORDER BY serial_number ASC`,
+      (err, results) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+        console.log('✓ Users fetched:', results.length);
+        res.json({ success: true, data: results });
+      }
+    );
+  });
+
+  // =====================
+  // GET PASSWORD RESET REQUESTS
+  // Table: password_reset_requests (request_id, user_id, status, reset_token, reset_token_expiry)
+  // =====================
+  app.get('/api/admin/password-reset-requests', adminOnly, (req, res) => {
+    console.log('GET /api/admin/password-reset-requests');
+
+    pool.query(
+      `SELECT
+        prr.request_id,
+        prr.user_id,
+        prr.status,
+        prr.reset_token,
+        prr.reset_token_expiry,
+        prr.created_at,
+        prr.approved_at,
+        u.roll_number,
+        u.full_name,
+        u.email,
+        u.phone_number
+       FROM password_reset_requests prr
+       LEFT JOIN users u ON prr.user_id = u.user_id
+       WHERE prr.status IN ('pending', 'approved')
+       ORDER BY prr.created_at DESC`,
+      (err, results) => {
+        if (err) {
+          console.error('❌ DB error:', err);
+          return res.status(500).json({ error: 'Database error' });
+        }
+        console.log('✓ Reset requests fetched:', results.length);
+        res.json({ success: true, data: results });
+      }
+    );
+  });
+
+  // =====================
+  // APPROVE PASSWORD RESET
+  // Generates token valid for 2 hours
+  // =====================
+  app.post('/api/admin/approve-password-reset', adminOnly, (req, res) => {
+    console.log('POST /api/admin/approve-password-reset');
+    const { request_id } = req.body;
+
+    if (!request_id) return res.status(400).json({ error: 'Request ID required' });
+
+    const resetToken = crypto.randomBytes(32).toString('hex');
+    const expiry = new Date(Date.now() + 2 * 60 * 60 * 1000); // 2 hours
+
+    pool.query(
+      `UPDATE password_reset_requests
+       SET status = 'approved',
+           reset_token = ?,
+           reset_token_expiry = ?,
+           approved_by = ?,
+           approved_at = NOW()
+       WHERE request_id = ? AND status = 'pending'`,
+      [resetToken, expiry, req.session.userId, request_id],
+      (err, result) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+        if (result.affectedRows === 0) {
+          return res.status(404).json({ error: 'Request not found or already processed' });
+        }
+        console.log('✓ Password reset approved, request_id:', request_id);
+        res.json({ success: true, message: 'Approved successfully' });
+      }
+    );
+  });
+
+  // =====================
+  // REJECT PASSWORD RESET
+  // =====================
+  app.post('/api/admin/reject-password-reset', adminOnly, (req, res) => {
+    console.log('POST /api/admin/reject-password-reset');
+    const { request_id } = req.body;
+
+    if (!request_id) return res.status(400).json({ error: 'Request ID required' });
+
+    pool.query(
+      `UPDATE password_reset_requests
+       SET status = 'rejected', approved_by = ?, approved_at = NOW()
+       WHERE request_id = ? AND status = 'pending'`,
+      [req.session.userId, request_id],
+      (err, result) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+        if (result.affectedRows === 0) {
+          return res.status(404).json({ error: 'Request not found or already processed' });
+        }
+        console.log('✓ Password reset rejected, request_id:', request_id);
+        res.json({ success: true, message: 'Rejected' });
+      }
+    );
+  });
+
+  // =====================
+  // CREATE EVENT
+  // =====================
+  app.post('/api/admin/events', adminOnly, (req, res) => {
+    console.log('POST /api/admin/events');
+    const { event_name, event_description, event_date, event_time, venue, organizer, max_capacity } = req.body;
+
+    if (!event_name || !event_date || !event_time) {
+      return res.status(400).json({ error: 'Event name, date and time are required' });
+    }
+
+    pool.query(
+      `INSERT INTO events
+        (event_name, event_description, event_date, event_time, venue, organizer, max_capacity, created_by, is_published)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+      [event_name, event_description || '', event_date, event_time, venue || '', organizer || '', max_capacity || null, req.session.userId],
+      (err, result) => {
+        if (err) {
+          console.error('❌ Event create error:', err);
+          return res.status(500).json({ error: 'Failed to create event' });
+        }
+        console.log('✓ Event created, id:', result.insertId);
+        res.json({ success: true, event_id: result.insertId, message: 'Event created successfully' });
+      }
+    );
+  });
+
+  // =====================
+  // DELETE EVENT
+  // =====================
+  app.delete('/api/admin/events/:id', adminOnly, (req, res) => {
+    console.log('DELETE /api/admin/events/:id');
+    const { id } = req.params;
+
+    pool.query(
+      'DELETE FROM events WHERE event_id = ?',
+      [id],
+      (err, result) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+        if (result.affectedRows === 0) return res.status(404).json({ error: 'Event not found' });
+        console.log('✓ Event deleted:', id);
+        res.json({ success: true, message: 'Event deleted' });
+      }
+    );
+  });
+
+  // =====================
+  // DASHBOARD STATS
+  // =====================
+  app.get('/api/admin/stats', adminOnly, (req, res) => {
+    pool.query(
+      `SELECT
+        (SELECT COUNT(*) FROM users WHERE user_type = 'student') AS total_students,
+        (SELECT COUNT(*) FROM events WHERE is_published = 1)     AS total_events,
+        (SELECT COUNT(*) FROM registrations)                     AS total_registrations,
+        (SELECT COUNT(*) FROM registrations WHERE registration_type = 'guest') AS guest_registrations,
+        (SELECT COUNT(*) FROM password_reset_requests WHERE status = 'pending') AS pending_resets`,
+      (err, results) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+        res.json({ success: true, data: results[0] });
+      }
+    );
+  });
+};

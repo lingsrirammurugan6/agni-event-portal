@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizzes — Agni College of Technology</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .wrap{display:flex;min-height:100vh;}
+    .sidebar{width:240px;min-height:100vh;background:var(--bg-card);box-shadow:4px 0 20px rgba(26,79,159,.1);display:flex;flex-direction:column;position:fixed;left:0;top:0;z-index:100;transition:transform .3s ease;}
+    .sidebar.collapsed{transform:translateX(-240px);}
+    .sidebar-brand{padding:1.2rem 1rem .8rem;border-bottom:1px solid rgba(26,79,159,.1);display:flex;align-items:center;gap:10px;}
+    .brand-logo{width:40px;height:40px;border-radius:50%;overflow:hidden;flex-shrink:0;}
+    .brand-logo img{width:100%;height:100%;object-fit:cover;}
+    .brand-text h2{font-size:.85rem;color:var(--primary);font-weight:700;line-height:1.3;}
+    .brand-text p{font-size:11px;color:var(--text-muted);}
+    .sidebar-nav{flex:1;padding:1rem .8rem;display:flex;flex-direction:column;gap:4px;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:var(--radius-sm);color:var(--text-secondary);font-size:14px;font-weight:500;transition:var(--transition);cursor:pointer;border:none;background:none;width:100%;text-align:left;}
+    .nav-item:hover{background:rgba(26,79,159,.07);color:var(--primary);}
+    .nav-item.active{background:linear-gradient(135deg,rgba(46,111,212,.15),rgba(26,79,159,.1));color:var(--primary);box-shadow:var(--shadow-in);font-weight:600;}
+    .main-content{flex:1;margin-left:240px;min-height:100vh;display:flex;flex-direction:column;transition:margin-left .3s ease;}
+    .main-content.expanded{margin-left:0;}
+    .topbar{background:var(--bg-card);box-shadow:0 2px 10px rgba(26,79,159,.08);padding:.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:99;}
+    .topbar-left{display:flex;align-items:center;gap:12px;}
+    .topbar-left h1{font-size:1.2rem;color:var(--primary);}
+    .sidebar-toggle{background:var(--bg-card);border:none;box-shadow:var(--shadow-sm);border-radius:var(--radius-sm);width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;transition:var(--transition);color:var(--text-secondary);}
+    .topbar-right{display:flex;align-items:center;gap:10px;}
+    .user-chip{display:flex;align-items:center;gap:8px;background:var(--bg);box-shadow:var(--shadow-in);border-radius:999px;padding:5px 14px 5px 5px;}
+    .avatar{width:30px;height:30px;background:linear-gradient(135deg,var(--primary-light),var(--primary-dark));border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;}
+    .btn-logout{background:var(--bg-card);box-shadow:var(--shadow-sm);border:none;border-radius:var(--radius-sm);padding:8px 16px;font-size:13px;font-weight:600;color:var(--error);cursor:pointer;transition:var(--transition);}
+    .page-content{padding:1.5rem;flex:1;}
+    .table-wrap{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow-out);overflow:hidden;}
+    .table-wrap table{width:100%;border-collapse:collapse;}
+    .table-wrap th{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:12px 14px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;text-align:left;white-space:nowrap;}
+    .table-wrap td{padding:11px 14px;font-size:13px;color:var(--text-primary);border-bottom:1px solid rgba(26,79,159,.07);vertical-align:middle;}
+    .table-wrap tr:last-child td{border-bottom:none;}
+    .table-wrap tr:hover td{background:rgba(26,79,159,.03);}
+    /* QUIZ TAKING */
+    .quiz-container{max-width:700px;margin:0 auto;}
+    .question-card{background:var(--bg-card);border-radius:var(--radius);box-shadow:var(--shadow-out);padding:1.5rem;margin-bottom:1.2rem;}
+    .option-row{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg);border-radius:var(--radius-sm);box-shadow:var(--shadow-in);margin-bottom:8px;cursor:pointer;transition:var(--transition);border:2px solid transparent;}
+    .option-row:hover{border-color:var(--accent);}
+    .option-row.selected{border-color:var(--primary);background:rgba(26,79,159,.05);}
+    .option-row.correct{border-color:var(--success);background:var(--success-bg);}
+    .option-row.wrong{border-color:var(--error);background:var(--error-bg);}
+    .option-radio{width:18px;height:18px;border-radius:50%;border:2px solid var(--text-muted);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+    .option-row.selected .option-radio{border-color:var(--primary);background:var(--primary);}
+    .option-row.selected .option-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff;}
+    .option-row.correct .option-radio{border-color:var(--success);background:var(--success);}
+    .option-row.correct .option-radio::after{content:'✓';color:#fff;font-size:10px;}
+    .timer-bar{height:6px;background:rgba(26,79,159,.1);border-radius:999px;overflow:hidden;margin-bottom:1.5rem;}
+    .timer-fill{height:100%;border-radius:999px;transition:width 1s linear,background .5s;}
+    .timer-text{font-size:14px;font-weight:600;color:var(--text-secondary);text-align:right;margin-bottom:4px;}
+    .progress-dots{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1.2rem;}
+    .progress-dot{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;cursor:pointer;transition:var(--transition);}
+    .progress-dot.answered{background:var(--primary);color:#fff;}
+    .progress-dot.current{background:var(--accent);color:#fff;}
+    .progress-dot.empty{background:var(--bg);color:var(--text-muted);box-shadow:var(--shadow-in);}
+    /* RESULT */
+    .result-circle{width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 1.5rem;box-shadow:var(--shadow-out);}
+    .leaderboard-row{display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--bg-card);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);margin-bottom:8px;}
+    .leaderboard-row.me{border:2px solid var(--primary);}
+    .rank-badge{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+    .empty-state{text-align:center;padding:3rem 1rem;color:var(--text-muted);}
+    .empty-icon{font-size:3rem;margin-bottom:1rem;}
+    .session-warning{display:none;position:fixed;inset:0;background:rgba(10,20,50,.6);z-index:9999;align-items:center;justify-content:center;}
+    .session-warning.active{display:flex;}
+    .session-warning-box{background:var(--bg-card);border-radius:20px;padding:2rem;max-width:360px;width:90%;text-align:center;box-shadow:0 20px 60px rgba(10,20,50,.4);}
+    .timer-ring{width:72px;height:72px;border-radius:50%;background:var(--error-bg);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700;color:var(--error);box-shadow:var(--shadow-out);margin:0 auto 1rem;}
+    .session-btn-row{display:flex;gap:10px;margin-top:1rem;}
+    .session-btn-row .btn{flex:1;}
+    @media(max-width:768px){.sidebar{transform:translateX(-240px);}.main-content{margin-left:0;}.table-wrap{overflow-x:auto;}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo"><img src="/images/logo.png" alt="ACT" onerror="this.parentElement.innerHTML='🎓'"></div>
+      <div class="brand-text"><h2>Agni College of Technology</h2><p>Student Portal</p></div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item" onclick="window.location.href='/dashboard.html'"><span class="nav-icon">📅</span> Events</button>
+      <button class="nav-item active"><span class="nav-icon">📋</span> Quizzes</button>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+        <h1 id="pageTitle">Quizzes</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="user-chip"><div class="avatar" id="userAvatar">S</div><span id="userName">Student</span></div>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- BROWSE QUIZZES -->
+      <div id="view-browse">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>Quiz Title</th><th>Questions</th><th>Marks</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="quizBrowseBody"><tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-muted);">Loading quizzes...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAKE QUIZ -->
+      <div id="view-take" style="display:none;">
+        <div class="quiz-container">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+            <button class="btn btn-secondary btn-sm" onclick="confirmLeave()" style="width:auto;">← Leave</button>
+            <span id="quizTitleDisplay" style="font-weight:600;color:var(--primary);font-size:1rem;"></span>
+          </div>
+          <div class="timer-text" id="timerText">30:00</div>
+          <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%;background:var(--success);"></div></div>
+          <div class="progress-dots" id="progressDots"></div>
+          <div id="questionArea"></div>
+          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:1rem;">
+            <button class="btn btn-secondary" id="prevBtn" onclick="prevQuestion()" style="flex:1;">← Previous</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="flex:1;">Next →</button>
+          </div>
+          <div style="text-align:center;margin-top:1rem;">
+            <button class="btn btn-success" onclick="submitQuiz()" id="submitBtn" style="width:auto;padding:12px 32px;display:none;">Submit Quiz</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULT VIEW -->
+      <div id="view-result" style="display:none;">
+        <div class="quiz-container">
+          <div style="text-align:center;margin-bottom:1.5rem;">
+            <h2 id="resultQuizTitle" style="color:var(--primary);margin-bottom:1rem;"></h2>
+            <div class="result-circle" id="resultCircle">
+              <div style="font-size:2rem;font-weight:800;" id="resultScore">0</div>
+              <div style="font-size:12px;margin-top:2px;" id="resultTotal">/ 0</div>
+            </div>
+            <div style="font-size:1.5rem;font-weight:700;color:var(--primary);" id="resultPct">0%</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;" id="resultTime"></div>
+            <div style="font-size:1.1rem;font-weight:600;margin-top:8px;" id="resultGrade"></div>
+          </div>
+
+          <!-- ANSWER REVIEW -->
+          <div style="margin-bottom:1.5rem;">
+            <h3 style="color:var(--primary);margin-bottom:1rem;">Answer Review</h3>
+            <div id="reviewArea"></div>
+          </div>
+
+          <!-- LEADERBOARD -->
+          <div>
+            <h3 style="color:var(--primary);margin-bottom:1rem;">🏆 Leaderboard</h3>
+            <div id="leaderboardArea"></div>
+          </div>
+
+          <div style="text-align:center;margin-top:1.5rem;">
+            <button class="btn btn-primary" onclick="showBrowse()" style="width:auto;padding:12px 32px;">Back to Quizzes</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- LEADERBOARD MODAL -->
+<div class="modal-overlay" id="lbModal" style="z-index:200;">
+  <div class="modal-box" style="max-width:560px;max-height:85vh;overflow-y:auto;">
+    <div class="modal-header">
+      <h2 id="lbModalTitle">🏆 Leaderboard</h2>
+      <button class="modal-close" onclick="closeLbModal()">✕</button>
+    </div>
+    <div id="lbModalBanner" style="margin-bottom:1rem;"></div>
+    <div id="lbModalBody"></div>
+  </div>
+</div>
+
+<!-- SESSION WARNING -->
+<div class="session-warning" id="sessionWarning">
+  <div class="session-warning-box">
+    <div class="timer-ring" id="sessionTimer">120</div>
+    <h3 style="color:var(--error);margin-bottom:.5rem;">Session Expiring</h3>
+    <p style="color:var(--text-secondary);font-size:14px;margin-bottom:1rem;">No activity detected.</p>
+    <div class="session-btn-row">
+      <button class="btn btn-primary" onclick="extendSession()">Continue</button>
+      <button class="btn btn-danger" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let currentAttemptId = null, currentQuizData = null;
+let currentQIndex = 0, answers = {}, quizTimer = null;
+let timeLimitSecs = 0, timeRemainingLocal = 0;
+const TIMEOUT_MS=10*60*1000, WARNING_MS=8*60*1000;
+let sessionHandle=null, warningHandle=null, countdownHandle=null;
+
+document.addEventListener('DOMContentLoaded', async function() {
+  var auth = await fetch('/api/auth/check',{credentials:'include'}).then(function(r){return r.json();});
+  if (!auth.loggedIn || auth.userType !== 'student') { window.location.href='/index.html'; return; }
+  loadUserInfo();
+  loadQuizzes();
+  startSessionTimer();
+  ['mousemove','keydown','click','scroll'].forEach(function(e){
+    document.addEventListener(e, resetSessionTimer, {passive:true});
+  });
+});
+
+function toggleSidebar(){ document.getElementById('sidebar').classList.toggle('collapsed'); document.getElementById('mainContent').classList.toggle('expanded'); }
+
+async function loadUserInfo() {
+  try {
+    var d = await fetch('/api/student/profile',{credentials:'include'}).then(function(r){return r.json();});
+    if (d.success && d.data.full_name) {
+      var initials = d.data.full_name.split(' ').map(function(w){return w[0];}).join('').substring(0,2).toUpperCase();
+      document.getElementById('userAvatar').textContent = initials;
+      document.getElementById('userName').textContent = d.data.full_name.split(' ')[0];
+    }
+  } catch(e) {}
+}
+
+// ── VIEWS ──
+function showBrowse(){ document.getElementById('view-browse').style.display='block'; document.getElementById('view-take').style.display='none'; document.getElementById('view-result').style.display='none'; document.getElementById('pageTitle').textContent='Quizzes'; if(quizTimer){ clearInterval(quizTimer); quizTimer=null; } loadQuizzes(); }
+function showTake(){   document.getElementById('view-browse').style.display='none'; document.getElementById('view-take').style.display='block'; document.getElementById('view-result').style.display='none'; document.getElementById('pageTitle').textContent='Take Quiz'; }
+function showResult(){ document.getElementById('view-browse').style.display='none'; document.getElementById('view-take').style.display='none'; document.getElementById('view-result').style.display='block'; document.getElementById('pageTitle').textContent='Quiz Result'; }
+
+// ── LOAD QUIZZES ──
+async function loadQuizzes() {
+  try {
+    var d = await fetch('/api/student/quizzes',{credentials:'include'}).then(function(r){return r.json();});
+    var tbody = document.getElementById('quizBrowseBody');
+    if (!d.success || !d.data.length) { tbody.innerHTML='<tr><td colspan="7"><div class="empty-state"><div class="empty-icon">📋</div><p>No quizzes available right now.</p></div></td></tr>'; return; }
+    var html = '';
+    for (var i=0; i<d.data.length; i++) {
+      var q = d.data[i];
+      var done = q.my_status === 'submitted';
+      var inProg = q.my_status === 'in_progress';
+      html += '<tr><td>' + (i+1) + '</td>';
+      html += '<td><strong>' + q.title + '</strong>' + (q.description ? '<br><span style="color:var(--text-muted);font-size:11px;">' + q.description.substring(0,60) + '</span>' : '') + '</td>';
+      html += '<td>' + q.question_count + '</td>';
+      html += '<td>' + q.total_marks + '</td>';
+      html += '<td>' + q.time_limit_mins + ' min</td>';
+      if (done) {
+        html += '<td><span class="badge badge-approved">✓ Done — ' + q.my_score + '/' + q.total_marks + '</span></td>';
+        html += '<td style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-secondary btn-sm" onclick="viewMyResult(' + q.my_attempt_id + ')">View Result</button><button class="btn btn-primary btn-sm" onclick="openLbModal(' + q.quiz_id + ',\'' + q.title.replace(/'/g,"\\'") + '\')">🏆 Leaderboard</button></td>';
+      } else if (inProg) {
+        html += '<td><span class="badge badge-pending">In Progress</span></td>';
+        html += '<td style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-warning btn-sm" onclick="startQuiz(' + q.quiz_id + ')">Resume →</button><button class="btn btn-secondary btn-sm" onclick="openLbModal(' + q.quiz_id + ',\'' + q.title.replace(/'/g,"\\'") + '\')">🏆</button></td>';
+      } else {
+        html += '<td><span class="badge badge-student">Not Attempted</span></td>';
+        html += '<td style="display:flex;gap:6px;flex-wrap:wrap;"><button class="btn btn-primary btn-sm" onclick="startQuiz(' + q.quiz_id + ')">Start Quiz →</button><button class="btn btn-secondary btn-sm" onclick="openLbModal(' + q.quiz_id + ',\'' + q.title.replace(/'/g,"\\'") + '\')">🏆</button></td>';
+      }
+      html += '</tr>';
+    }
+    tbody.innerHTML = html;
+  } catch(e) {}
+}
+
+// ── START QUIZ ──
+async function startQuiz(quizId) {
+  try {
+    var startRes = await fetch('/api/student/quizzes/'+quizId+'/start',{method:'POST',credentials:'include'}).then(function(r){return r.json();});
+    if (!startRes.success) { alert(startRes.error || 'Cannot start quiz'); return; }
+    currentAttemptId = startRes.attempt_id;
+    answers = {};
+    currentQIndex = 0;
+    await loadQuizQuestions();
+    showTake();
+  } catch(e) { alert('Connection error'); }
+}
+
+async function loadQuizQuestions() {
+  var d = await fetch('/api/student/attempts/'+currentAttemptId+'/questions',{credentials:'include'}).then(function(r){return r.json();});
+  if (!d.success) { alert('Failed to load questions'); return; }
+  currentQuizData = d.data;
+  timeLimitSecs = d.data.time_limit_secs;
+  timeRemainingLocal = d.data.time_remaining;
+  document.getElementById('quizTitleDisplay').textContent = d.data.quiz.title;
+
+  // Restore saved answers
+  for (var i=0; i<d.data.questions.length; i++) {
+    var q = d.data.questions[i];
+    if (q.saved_answer) answers[q.question_id] = q.saved_answer;
+  }
+  renderQuestion(currentQIndex);
+  renderProgressDots();
+  startQuizTimer();
+}
+
+// ── TIMER ──
+function startQuizTimer() {
+  if (quizTimer) clearInterval(quizTimer);
+  updateTimerDisplay();
+  quizTimer = setInterval(function() {
+    timeRemainingLocal--;
+    updateTimerDisplay();
+    if (timeRemainingLocal <= 0) { clearInterval(quizTimer); autoSubmit(); }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  var mins = Math.floor(timeRemainingLocal / 60);
+  var secs = timeRemainingLocal % 60;
+  document.getElementById('timerText').textContent = mins + ':' + (secs < 10 ? '0' : '') + secs;
+  var pct = timeLimitSecs > 0 ? (timeRemainingLocal / timeLimitSecs * 100) : 0;
+  var fill = document.getElementById('timerFill');
+  fill.style.width = pct + '%';
+  fill.style.background = pct > 50 ? 'var(--success)' : pct > 20 ? 'var(--warning)' : 'var(--error)';
+  document.getElementById('timerText').style.color = pct > 50 ? 'var(--text-secondary)' : pct > 20 ? 'var(--warning)' : 'var(--error)';
+}
+
+// ── RENDER QUESTION ──
+function renderQuestion(idx) {
+  var questions = currentQuizData.questions;
+  if (idx < 0 || idx >= questions.length) return;
+  var q = questions[idx];
+  var savedAns = answers[q.question_id];
+  var html = '<div class="question-card">';
+  html += '<div style="font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:8px;">Question ' + (idx+1) + ' of ' + questions.length + ' · ' + q.marks + ' mark' + (q.marks>1?'s':'') + '</div>';
+  html += '<p style="font-size:15px;font-weight:600;color:var(--text-primary);margin-bottom:1.2rem;">' + q.question_text + '</p>';
+  for (var i=0; i<q.options.length; i++) {
+    var o = q.options[i];
+    var sel = savedAns === o.option_id ? 'selected' : '';
+    html += '<div class="option-row ' + sel + '" onclick="selectOption(' + q.question_id + ',' + o.option_id + ',this)">';
+    html += '<div class="option-radio">' + (sel ? '<span style="display:block;width:8px;height:8px;border-radius:50%;background:#fff;margin:auto;"></span>' : '') + '</div>';
+    html += '<span style="font-size:14px;color:var(--text-primary);">' + o.option_text + '</span></div>';
+  }
+  html += '</div>';
+  document.getElementById('questionArea').innerHTML = html;
+  document.getElementById('prevBtn').disabled = idx === 0;
+  document.getElementById('nextBtn').style.display = idx < questions.length - 1 ? 'block' : 'none';
+  document.getElementById('submitBtn').style.display = idx === questions.length - 1 ? 'block' : 'none';
+  renderProgressDots();
+}
+
+function selectOption(questionId, optionId, el) {
+  document.querySelectorAll('.option-row').forEach(function(r){ r.classList.remove('selected'); r.querySelector('.option-radio').innerHTML = ''; });
+  el.classList.add('selected');
+  el.querySelector('.option-radio').innerHTML = '<span style="display:block;width:8px;height:8px;border-radius:50%;background:#fff;margin:auto;"></span>';
+  answers[questionId] = optionId;
+  renderProgressDots();
+  // Auto-save
+  fetch('/api/student/attempts/'+currentAttemptId+'/answer',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({question_id:questionId,option_id:optionId})});
+}
+
+function renderProgressDots() {
+  var questions = currentQuizData ? currentQuizData.questions : [];
+  var html = '';
+  for (var i=0; i<questions.length; i++) {
+    var cls = i === currentQIndex ? 'current' : answers[questions[i].question_id] ? 'answered' : 'empty';
+    html += '<div class="progress-dot ' + cls + '" onclick="goToQuestion(' + i + ')">' + (i+1) + '</div>';
+  }
+  document.getElementById('progressDots').innerHTML = html;
+}
+
+function goToQuestion(idx){ currentQIndex = idx; renderQuestion(currentQIndex); }
+function prevQuestion(){ if(currentQIndex > 0){ currentQIndex--; renderQuestion(currentQIndex); } }
+function nextQuestion(){ if(currentQIndex < currentQuizData.questions.length-1){ currentQIndex++; renderQuestion(currentQIndex); } }
+
+function confirmLeave(){
+  if (confirm('Leave quiz? Your answers are auto-saved. You can resume later.')) { if(quizTimer) clearInterval(quizTimer); showBrowse(); }
+}
+
+async function autoSubmit(){ await doSubmit(true); }
+
+async function submitQuiz(){
+  var total = currentQuizData.questions.length;
+  var answered = Object.keys(answers).length;
+  if (answered < total) {
+    if (!confirm('You have answered ' + answered + ' of ' + total + ' questions. Submit anyway?')) return;
+  }
+  await doSubmit(false);
+}
+
+async function doSubmit(timedOut) {
+  if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+  try {
+    var d = await fetch('/api/student/attempts/'+currentAttemptId+'/submit',{method:'POST',credentials:'include'}).then(function(r){return r.json();});
+    if (d.success) await showResultView(currentAttemptId);
+  } catch(e) { alert('Submit failed. Please try again.'); }
+}
+
+// ── RESULT VIEW ──
+async function viewMyResult(attemptId) {
+  currentAttemptId = attemptId;
+  await showResultView(attemptId);
+}
+
+async function showResultView(attemptId) {
+  try {
+    var d = await fetch('/api/student/attempts/'+attemptId+'/result',{credentials:'include'}).then(function(r){return r.json();});
+    if (!d.success) { alert(d.error); return; }
+    var data = d.data;
+    var pct = data.attempt.total_marks > 0 ? Math.round(data.attempt.score / data.attempt.total_marks * 100) : 0;
+    var passMark = data.quiz.pass_marks || 0;
+    var passed = passMark > 0 ? data.attempt.score >= passMark : pct >= 50;
+    var grade, gradeColor2;
+    if (passMark > 0) {
+      if (passed) {
+        grade = pct >= 90 ? '🌟 Excellent! — Passed' : pct >= 75 ? '✓ Good Job! — Passed' : '👍 Passed';
+        gradeColor2 = 'var(--success)';
+      } else {
+        grade = '❌ Failed — Pass mark: ' + passMark + '/' + data.attempt.total_marks;
+        gradeColor2 = 'var(--error)';
+      }
+    } else {
+      grade = pct >= 90 ? '🌟 Excellent!' : pct >= 75 ? '✓ Good Job!' : pct >= 50 ? '👍 Passed' : '❌ Needs Improvement';
+      gradeColor2 = pct >= 75 ? 'var(--success)' : pct >= 50 ? 'var(--warning)' : 'var(--error)';
+    }
+    var gradeColor = pct >= 75 ? 'var(--success)' : pct >= 50 ? 'var(--warning)' : 'var(--error)'; var gradeColor2 = gradeColor;
+    var mins = Math.floor(data.attempt.time_taken_secs / 60);
+    var secs = data.attempt.time_taken_secs % 60;
+
+    document.getElementById('resultQuizTitle').textContent = data.quiz.title;
+    document.getElementById('resultScore').textContent = data.attempt.score;
+    document.getElementById('resultTotal').textContent = '/ ' + data.attempt.total_marks;
+    document.getElementById('resultCircle').style.cssText += ';background:' + (pct>=75?'var(--success-bg)':pct>=50?'var(--warning-bg)':'var(--error-bg)') + ';';
+    document.getElementById('resultScore').style.color = gradeColor;
+    document.getElementById('resultPct').textContent = pct + '%';
+    document.getElementById('resultPct').style.color = gradeColor;
+    document.getElementById('resultTime').textContent = 'Time taken: ' + mins + 'm ' + secs + 's';
+    document.getElementById('resultGrade').textContent = grade;
+    document.getElementById('resultGrade').style.color = gradeColor;
+
+    // Answer review
+    var reviewHtml = '';
+    for (var i=0; i<data.questions.length; i++) {
+      var q = data.questions[i];
+      var correctly = q.answered_correctly;
+      reviewHtml += '<div class="question-card" style="margin-bottom:10px;">';
+      reviewHtml += '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px;">';
+      reviewHtml += '<span style="font-size:12px;color:var(--text-muted);font-weight:600;">Q' + (i+1) + '</span>';
+      reviewHtml += '<span class="badge ' + (correctly?'badge-approved':'badge-pending') + '">' + (correctly?'✓ Correct':'✗ Wrong') + '</span></div>';
+      reviewHtml += '<p style="font-size:14px;font-weight:600;margin-bottom:8px;">' + q.question_text + '</p>';
+      for (var j=0; j<q.options.length; j++) {
+        var o = q.options[j];
+        var isSelected = o.option_id === q.selected_option_id;
+        var isCorrect  = o.is_correct;
+        var rowCls = isCorrect ? 'correct' : (isSelected && !isCorrect ? 'wrong' : '');
+        reviewHtml += '<div class="option-row ' + rowCls + '" style="cursor:default;margin-bottom:6px;">';
+        reviewHtml += '<div class="option-radio">' + (isCorrect?'<span style="display:block;font-size:10px;text-align:center;line-height:14px;color:#fff;">✓</span>':'') + '</div>';
+        reviewHtml += '<span style="font-size:13px;">' + o.option_text + '</span>';
+        if (isCorrect) reviewHtml += '<span style="margin-left:auto;font-size:11px;color:var(--success);font-weight:600;">Correct</span>';
+        if (isSelected && !isCorrect) reviewHtml += '<span style="margin-left:auto;font-size:11px;color:var(--error);font-weight:600;">Your answer</span>';
+        reviewHtml += '</div>';
+      }
+      reviewHtml += '</div>';
+    }
+    document.getElementById('reviewArea').innerHTML = reviewHtml;
+
+    // Leaderboard
+    var lb = await fetch('/api/quizzes/'+data.quiz.quiz_id+'/leaderboard',{credentials:'include'}).then(function(r){return r.json();});
+    var lbHtml = '';
+
+    // Rank banner — show my rank out of total
+    if (lb.success && lb.my_rank !== null && lb.total_participants > 0) {
+      var rankColor3 = lb.my_rank === 1 ? '#b07d0a' : lb.my_rank === 2 ? '#4a6080' : lb.my_rank === 3 ? '#993c1d' : 'var(--primary)';
+      var rankEmoji = lb.my_rank === 1 ? '🥇' : lb.my_rank === 2 ? '🥈' : lb.my_rank === 3 ? '🥉' : '🏅';
+      lbHtml += '<div style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:var(--radius);padding:1rem 1.4rem;color:#fff;margin-bottom:1rem;display:flex;align-items:center;gap:14px;">';
+      lbHtml += '<div style="font-size:2rem;">' + rankEmoji + '</div>';
+      lbHtml += '<div><div style="font-size:1.2rem;font-weight:800;">Rank ' + lb.my_rank + ' of ' + lb.total_participants + '</div>';
+      lbHtml += '<div style="font-size:12px;opacity:.85;">Your current position · updates as more students submit</div></div></div>';
+    }
+
+    if (lb.success && lb.data.length) {
+      for (var k=0; k<Math.min(lb.data.length, 20); k++) {
+        var r = lb.data[k];
+        var rankColor = k===0?'#b07d0a':k===1?'#4a6080':k===2?'#993c1d':'var(--text-muted)';
+        var rankLabel = k===0?'🥇':k===1?'🥈':k===2?'🥉':'#'+(k+1);
+        var lbMins = Math.floor(r.time_taken_secs/60), lbSecs = r.time_taken_secs%60;
+        lbHtml += '<div class="leaderboard-row ' + (r.is_me?'me':'') + '">';
+        lbHtml += '<div class="rank-badge" style="background:' + (k<3?rankColor+'1a':'var(--bg)') + ';color:' + rankColor + ';">' + rankLabel + '</div>';
+        lbHtml += '<div style="flex:1;"><div style="font-size:14px;font-weight:600;color:var(--text-primary);">' + (r.full_name||'—') + (r.is_me?' <span style="font-size:11px;color:var(--primary);">(You)</span>':'') + '</div>';
+        lbHtml += '<div style="font-size:12px;color:var(--text-muted);">' + (r.roll_number||'') + (r.department?' · '+r.department:'') + '</div></div>';
+        lbHtml += '<div style="text-align:right;"><div style="font-size:14px;font-weight:700;color:var(--primary);">' + r.score + '/' + r.total_marks + '</div>';
+        lbHtml += '<div style="font-size:11px;color:var(--text-muted);">' + lbMins + 'm ' + lbSecs + 's</div></div></div>';
+      }
+    } else { lbHtml += '<div class="empty-state"><div class="empty-icon">🏆</div><p>No submissions yet.</p></div>'; }
+    document.getElementById('leaderboardArea').innerHTML = lbHtml;
+    showResult();
+  } catch(e) { alert('Failed to load result'); }
+}
+
+async function logout(){ await fetch('/api/auth/logout',{method:'POST',credentials:'include'}); window.location.href='/index.html'; }
+function startSessionTimer(){ clearTimeout(sessionHandle); clearTimeout(warningHandle); warningHandle=setTimeout(showSessionWarning,WARNING_MS); sessionHandle=setTimeout(function(){ logout(); },TIMEOUT_MS); }
+function resetSessionTimer(){ if(document.getElementById('sessionWarning').classList.contains('active')) return; startSessionTimer(); }
+function showSessionWarning(){ document.getElementById('sessionWarning').classList.add('active'); var secs=120; document.getElementById('sessionTimer').textContent=secs; countdownHandle=setInterval(function(){ secs--; document.getElementById('sessionTimer').textContent=secs; if(secs<=0){ clearInterval(countdownHandle); logout(); } },1000); }
+function extendSession(){ clearInterval(countdownHandle); document.getElementById('sessionWarning').classList.remove('active'); fetch('/api/auth/check',{credentials:'include'}); startSessionTimer(); }
+function formatDate(d){ if(!d) return '—'; return new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}); }
+
+// ── LEADERBOARD MODAL ──
+function closeLbModal() {
+  document.getElementById('lbModal').classList.remove('active');
+}
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('lbModal').addEventListener('click', function(e) {
+    if (e.target === this) closeLbModal();
+  });
+});
+
+async function openLbModal(quizId, title) {
+  document.getElementById('lbModalTitle').textContent = '🏆 ' + title;
+  document.getElementById('lbModalBanner').innerHTML = '<div style="text-align:center;padding:.5rem;color:var(--text-muted);font-size:13px;">Loading leaderboard...</div>';
+  document.getElementById('lbModalBody').innerHTML = '';
+  document.getElementById('lbModal').classList.add('active');
+  try {
+    var lb = await fetch('/api/quizzes/' + quizId + '/leaderboard', {credentials:'include'}).then(function(r){return r.json();});
+    if (!lb.success) { document.getElementById('lbModalBanner').innerHTML = '<div class="alert alert-error">Failed to load.</div>'; return; }
+
+    var bannerHtml = '';
+    if (lb.my_rank !== null && lb.total_participants > 0) {
+      var re = lb.my_rank === 1 ? '🥇' : lb.my_rank === 2 ? '🥈' : lb.my_rank === 3 ? '🥉' : '🏅';
+      bannerHtml = '<div style="background:linear-gradient(135deg,var(--primary),var(--primary-dark));border-radius:var(--radius);padding:1rem 1.4rem;color:#fff;display:flex;align-items:center;gap:14px;margin-bottom:1rem;">';
+      bannerHtml += '<div style="font-size:2rem;">' + re + '</div>';
+      bannerHtml += '<div><div style="font-size:1.1rem;font-weight:800;">Your Rank: ' + lb.my_rank + ' of ' + lb.total_participants + '</div>';
+      bannerHtml += '<div style="font-size:12px;opacity:.85;">Updates as more students submit</div></div></div>';
+    } else if (lb.total_participants === 0) {
+      bannerHtml = '<div style="font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:.8rem;">No submissions yet — be the first!</div>';
+    }
+    document.getElementById('lbModalBanner').innerHTML = bannerHtml;
+
+    var lbHtml = '';
+    if (lb.data && lb.data.length) {
+      for (var k = 0; k < Math.min(lb.data.length, 50); k++) {
+        var r = lb.data[k];
+        var rc = k===0?'#b07d0a':k===1?'#4a6080':k===2?'#993c1d':'var(--text-secondary)';
+        var rl = k===0?'🥇':k===1?'🥈':k===2?'🥉':'#'+(k+1);
+        var lm = Math.floor(r.time_taken_secs/60), ls = r.time_taken_secs%60;
+        lbHtml += '<div class="leaderboard-row ' + (r.is_me?'me':'') + '" style="' + (r.is_me?'border:2px solid var(--primary);':'') + '">';
+        lbHtml += '<div class="rank-badge" style="background:' + (k<3?'rgba(0,0,0,.06)':'var(--bg)') + ';color:' + rc + ';font-size:' + (k<3?'1.1rem':'13px') + ';">' + rl + '</div>';
+        lbHtml += '<div style="flex:1;">';
+        lbHtml += '<div style="font-size:14px;font-weight:600;color:var(--text-primary);">' + (r.full_name||'—') + (r.is_me?' <span style="font-size:11px;color:var(--primary);font-weight:500;">(You)</span>':'') + '</div>';
+        lbHtml += '<div style="font-size:12px;color:var(--text-muted);">' + (r.roll_number||'') + (r.department?' · '+r.department:'') + '</div></div>';
+        lbHtml += '<div style="text-align:right;">';
+        lbHtml += '<div style="font-size:14px;font-weight:700;color:var(--primary);">' + r.score + '<span style="color:var(--text-muted);font-weight:400;">/' + r.total_marks + '</span></div>';
+        lbHtml += '<div style="font-size:11px;color:var(--text-muted);">' + lm + 'm ' + ls + 's</div></div></div>';
+      }
+      lbHtml += '<div style="text-align:center;margin-top:.8rem;font-size:12px;color:var(--text-muted);">Showing top ' + Math.min(lb.data.length,50) + ' of ' + lb.total_participants + ' submission' + (lb.total_participants!==1?'s':'') + '</div>';
+    } else {
+      lbHtml = '<div class="empty-state"><div class="empty-icon">🏆</div><p>No one has submitted yet.</p></div>';
+    }
+    document.getElementById('lbModalBody').innerHTML = lbHtml;
+  } catch(e) {
+    document.getElementById('lbModalBanner').innerHTML = '<div class="alert alert-error">Connection error.</div>';
+  }
+}
+</script>
+</body>
+</html>

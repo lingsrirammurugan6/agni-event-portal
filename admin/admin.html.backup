@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Agni College</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>🎓 Admin Panel</h1>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="openTab(event, 'events')">
+          <span class="icon">📅</span>
+          <span class="label">Events</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openTab(event, 'registrations')">
+          <span class="icon">📝</span>
+          <span class="label">Registrations</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openTab(event, 'password-resets')">
+          <span class="icon">🔐</span>
+          <span class="label">Password Resets</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openTab(event, 'users')">
+          <span class="icon">👥</span>
+          <span class="label">Users</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="admin-header">
+        <div class="header-content">
+          <h2 id="pageTitle">📅 Events Management</h2>
+          <span id="adminName" class="admin-name">Admin</span>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-area">
+        <!-- Events Tab -->
+        <div id="events-tab" class="tab-content active">
+          <div class="tab-header">
+            <h2>📅 Events Management</h2>
+            <button class="btn-primary" onclick="openCreateEventForm()">+ Create Event</button>
+          </div>
+          <div id="events-container" class="events-container">
+            <p>Loading events...</p>
+          </div>
+
+          <!-- Create Event Form -->
+          <div id="createEventForm" class="modal" style="display: none;">
+            <div class="modal-content">
+              <span class="close" onclick="closeCreateEventForm()">&times;</span>
+              <h2>Create New Event</h2>
+              <form id="eventForm" onsubmit="createEvent(event)">
+                <div class="form-group">
+                  <label>Event Name</label>
+                  <input type="text" id="eventName" required>
+                </div>
+                <div class="form-group">
+                  <label>Event Date</label>
+                  <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                  <label>Event Time</label>
+                  <input type="time" id="eventTime" required>
+                </div>
+                <div class="form-group">
+                  <label>Venue</label>
+                  <input type="text" id="eventVenue" required>
+                </div>
+                <div class="form-group">
+                  <label>Description</label>
+                  <textarea id="eventDescription" rows="4"></textarea>
+                </div>
+                <div class="form-buttons">
+                  <button type="submit" class="btn-primary">Create Event</button>
+                  <button type="button" class="btn-secondary" onclick="closeCreateEventForm()">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Registrations Tab -->
+        <div id="registrations-tab" class="tab-content">
+          <div class="tab-header">
+            <h2>📝 All Registrations</h2>
+          </div>
+          <div id="registrations-container" class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Roll Number</th>
+                  <th>Name</th>
+                  <th>Event</th>
+                  <th>Type</th>
+                  <th>Registered At</th>
+                </tr>
+              </thead>
+              <tbody id="registrations-tbody">
+                <tr><td colspan="6">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Password Resets Tab -->
+        <div id="password-resets-tab" class="tab-content">
+          <div class="tab-header">
+            <h2>🔐 Password Reset Requests</h2>
+          </div>
+          <div id="resets-container" class="requests-container">
+            <p>Loading...</p>
+          </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users-tab" class="tab-content">
+          <div class="tab-header">
+            <h2>👥 All Users</h2>
+          </div>
+          <div id="users-container" class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Roll Number</th>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Department</th>
+                  <th>Email</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr><td colspan="6">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="alert"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

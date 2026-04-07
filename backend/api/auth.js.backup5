@@ -1,0 +1,131 @@
+const bcrypt = require('bcrypt');
+
+module.exports = (app, pool) => {
+  console.log('Loading auth routes...');
+
+  // =====================
+  // CHECK USER
+  // =====================
+  app.post('/api/auth/check-user', (req, res) => {
+    const { rollNumber } = req.body;
+
+    pool.query(
+      'SELECT user_id, password_hash FROM users WHERE roll_number = ? AND user_type = "student"',
+      [rollNumber],
+      (err, results) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+
+        if (!results.length) {
+          return res.json({ exists: false, hasPassword: false });
+        }
+
+        const user = results[0];
+
+        res.json({
+          exists: true,
+          hasPassword: !!user.password_hash
+        });
+      }
+    );
+  });
+
+  // =====================
+  // LOGIN
+  // =====================
+  app.post('/api/auth/login', (req, res) => {
+    const { rollNumber, password } = req.body;
+
+    pool.query(
+      'SELECT user_id, password_hash FROM users WHERE roll_number = ?',
+      [rollNumber],
+      (err, results) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+
+        if (!results.length) {
+          return res.status(401).json({ error: 'Invalid credentials' });
+        }
+
+        const user = results[0];
+
+        if (!user.password_hash) {
+          // first time user
+          req.session.userId = user.user_id;
+          return res.json({ success: true, firstTimeUser: true });
+        }
+
+        bcrypt.compare(password, user.password_hash, (err, match) => {
+          if (!match) {
+            return res.status(401).json({ error: 'Invalid credentials' });
+          }
+
+          req.session.userId = user.user_id;
+          res.json({ success: true });
+        });
+      }
+    );
+  });
+
+  // =====================
+  // FIRST TIME SETUP (FIXED)
+  // =====================
+  app.post('/api/auth/first-time-setup', (req, res) => {
+
+    const {
+      rollNumber,
+      fullName,
+      department,
+      email,
+      phoneNumber,
+      joiningYear,
+      endingYear,
+      password
+    } = req.body;
+
+    if (!rollNumber || !fullName || !department || !email || !phoneNumber || !joiningYear || !endingYear || !password) {
+      return res.status(400).json({ error: 'All fields required' });
+    }
+
+    // get userId using rollNumber
+    pool.query(
+      'SELECT user_id FROM users WHERE roll_number = ?',
+      [rollNumber],
+      (err, result) => {
+        if (err) return res.status(500).json({ error: 'Database error' });
+
+        if (!result.length) {
+          return res.status(404).json({ error: 'User not found' });
+        }
+
+        const userId = result[0].user_id;
+
+        bcrypt.hash(password, 10, (err, hashedPassword) => {
+
+          pool.query(
+            `UPDATE users SET
+              full_name = ?, department = ?, email = ?,
+              phone_number = ?, joining_year = ?, ending_year = ?,
+              password_hash = ?, profile_complete = 1
+             WHERE user_id = ?`,
+            [fullName, department, email, phoneNumber, joiningYear, endingYear, hashedPassword, userId],
+            (err) => {
+              if (err) return res.status(500).json({ error: 'Update failed' });
+
+              res.json({ success: true });
+            }
+          );
+
+        });
+
+      }
+    );
+  });
+
+  // =====================
+  // CHECK AUTH
+  // =====================
+  app.get('/api/auth/check', (req, res) => {
+    if (!req.session.userId) return res.json({ loggedIn: false });
+    res.json({ loggedIn: true });
+  });
+
+};

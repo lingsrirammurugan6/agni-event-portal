@@ -1,0 +1,203 @@
+module.exports = (app, connection) => {
+  console.log('Loading admin routes...');
+
+  // =====================
+  // GET ALL REGISTRATIONS (Admin only)
+  // =====================
+  app.get('/api/admin/registrations', (req, res) => {
+    console.log('GET /api/admin/registrations');
+    
+    if (!req.session.userId || req.session.userType !== 'admin') {
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+
+    connection.query(
+      `SELECT 
+        r.serial_number,
+        r.registration_id,
+        r.event_id,
+        r.user_id,
+        r.registered_at,
+        r.guest_name,
+        r.guest_email,
+        r.guest_phone,
+        r.guest_college,
+        r.guest_department,
+        r.registration_type,
+        e.event_name,
+        u.roll_number,
+        u.full_name,
+        u.user_type
+       FROM registrations r
+       LEFT JOIN events e ON r.event_id = e.event_id
+       LEFT JOIN users u ON r.user_id = u.user_id
+       ORDER BY r.registered_at DESC`,
+      (err, results) => {
+        if (err) {
+          console.error('❌ Database error:', err);
+          return res.status(500).json({ error: 'Database error', details: err.message });
+        }
+
+        console.log('✓ Registrations found:', results.length);
+
+        const registrations = results.map(reg => ({
+          serial_number: reg.serial_number,
+          registration_id: reg.registration_id,
+          roll_number: reg.roll_number || reg.guest_name,
+          full_name: reg.full_name || reg.guest_name,
+          event_name: reg.event_name,
+          user_type: reg.registration_type || 'Guest',
+          email: reg.guest_email,
+          registered_at: reg.registered_at
+        }));
+
+        res.json({ success: true, data: registrations });
+      }
+    );
+  });
+
+  // =====================
+  // GET ALL USERS (Admin only)
+  // =====================
+  app.get('/api/admin/users', (req, res) => {
+    console.log('GET /api/admin/users');
+    
+    if (!req.session.userId || req.session.userType !== 'admin') {
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+
+    connection.query(
+      `SELECT 
+        serial_number,
+        user_id,
+        roll_number,
+        full_name,
+        user_type,
+        department,
+        email,
+        created_at
+       FROM users
+       ORDER BY serial_number ASC`,
+      (err, results) => {
+        if (err) {
+          console.error('❌ Database error:', err);
+          return res.status(500).json({ error: 'Database error' });
+        }
+
+        console.log('✓ Users found:', results.length);
+        res.json({ success: true, data: results });
+      }
+    );
+  });
+
+  // =====================
+  // GET PASSWORD RESET REQUESTS (Admin only)
+  // =====================
+  app.get('/api/admin/password-reset-requests', (req, res) => {
+    console.log('GET /api/admin/password-reset-requests');
+    
+    if (!req.session.userId || req.session.userType !== 'admin') {
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+
+    // First check if table exists
+    connection.query(
+      `SHOW TABLES LIKE 'password_resets'`,
+      (err, tableExists) => {
+        if (err) {
+          console.error('❌ Database error:', err);
+          return res.status(500).json({ error: 'Database error' });
+        }
+
+        if (!tableExists || tableExists.length === 0) {
+          console.log('password_resets table does not exist');
+          return res.json({ success: true, data: [] });
+        }
+
+        // Table exists, get data
+        connection.query(
+          `SELECT 
+            reset_id,
+            user_id,
+            roll_number,
+            status,
+            requested_at,
+            reset_token
+           FROM password_resets
+           ORDER BY requested_at DESC`,
+          (err, results) => {
+            if (err) {
+              console.error('❌ Database error:', err);
+              return res.status(500).json({ error: 'Database error', details: err.message });
+            }
+
+            console.log('✓ Password resets found:', results.length);
+            res.json({ success: true, data: results });
+          }
+        );
+      }
+    );
+  });
+
+  // =====================
+  // APPROVE PASSWORD RESET (Admin only)
+  // =====================
+  app.post('/api/admin/approve-password-reset', (req, res) => {
+    console.log('POST /api/admin/approve-password-reset');
+    
+    if (!req.session.userId || req.session.userType !== 'admin') {
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+
+    const { reset_id } = req.body;
+
+    if (!reset_id) {
+      return res.status(400).json({ error: 'Reset ID required' });
+    }
+
+    connection.query(
+      'UPDATE password_resets SET status = "approved" WHERE reset_id = ?',
+      [reset_id],
+      (err, result) => {
+        if (err) {
+          console.error('❌ Database error:', err);
+          return res.status(500).json({ error: 'Update failed' });
+        }
+
+        console.log('✓ Password reset approved:', reset_id);
+        res.json({ success: true, message: 'Approved' });
+      }
+    );
+  });
+
+  // =====================
+  // REJECT PASSWORD RESET (Admin only)
+  // =====================
+  app.post('/api/admin/reject-password-reset', (req, res) => {
+    console.log('POST /api/admin/reject-password-reset');
+    
+    if (!req.session.userId || req.session.userType !== 'admin') {
+      return res.status(403).json({ error: 'Admin access required' });
+    }
+
+    const { reset_id } = req.body;
+
+    if (!reset_id) {
+      return res.status(400).json({ error: 'Reset ID required' });
+    }
+
+    connection.query(
+      'DELETE FROM password_resets WHERE reset_id = ?',
+      [reset_id],
+      (err, result) => {
+        if (err) {
+          console.error('❌ Database error:', err);
+          return res.status(500).json({ error: 'Delete failed' });
+        }
+
+        console.log('✓ Password reset rejected:', reset_id);
+        res.json({ success: true, message: 'Rejected' });
+      }
+    );
+  });
+};

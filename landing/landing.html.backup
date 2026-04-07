@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agni College - Event Management</title>
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">🎓 Agni College</div>
+      <div class="nav-links">
+        <a href="#events">Events</a>
+        <button class="btn btn-login" onclick="openLoginModal()">👨‍🎓 Student Login</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Agni College</h1>
+      <h2>Event Management Portal</h2>
+      <p>Join us for amazing events and activities</p>
+    </div>
+  </section>
+
+  <!-- Events Section -->
+  <section class="events-section">
+    <div class="container">
+      <h2>Upcoming Events</h2>
+      
+      <!-- Search Bar -->
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="🔍 Search events by name...">
+      </div>
+
+      <div id="eventsList" class="events-grid">
+        <p>Loading events...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Login Modal - ONLY Student Login, NO Guest -->
+  <div id="loginModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>Student Portal Login</h2>
+
+      <!-- Student Login Form -->
+      <form id="studentLoginForm">
+        <div class="form-group">
+          <label>Roll Number</label>
+          <input type="text" id="studentRollNumber" placeholder="e.g., 312825106001" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="studentPassword" placeholder="Your password" required>
+        </div>
+        <button type="submit" class="btn-primary">Login to Portal</button>
+        <p style="text-align: center; margin-top: 15px; font-size: 13px;">
+          <a href="https://student.agniclg.hostwdsri.in/" style="color: #667eea; text-decoration: none;">→ Go to Student Portal</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Alert -->
+  <div id="alert"></div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Agni College Event Portal. All rights reserved.</p>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

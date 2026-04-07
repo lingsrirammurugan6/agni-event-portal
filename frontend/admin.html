@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Agni College Event Portal</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="container">
+    <nav class="navbar">
+      <div class="nav-content">
+        <h1>Agni College - Admin Panel</h1>
+        <button class="logout-btn" id="logoutBtn">Logout</button>
+      </div>
+    </nav>
+
+    <div class="admin-content">
+      <aside class="sidebar">
+        <div class="menu">
+          <button class="menu-item active" data-section="events">📅 Events</button>
+          <button class="menu-item" data-section="registrations">📝 Registrations</button>
+          <button class="menu-item" data-section="reset-requests">🔐 Password Resets</button>
+          <button class="menu-item" data-section="users">👥 Users</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <!-- Events Section -->
+        <section id="events" class="section active">
+          <div class="section-header">
+            <h2>Manage Events</h2>
+            <button class="btn btn-primary" id="createBtn">+ Create Event</button>
+          </div>
+
+          <div id="alertBox"></div>
+
+          <!-- Create Event Form -->
+          <div id="createEventForm" class="form-container" style="display:none;">
+            <h3>Create New Event</h3>
+            <div class="form-group">
+              <label>Event Name *</label>
+              <input type="text" id="eventName" placeholder="e.g., Tech Talk" required>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Event Date *</label>
+                <input type="date" id="eventDate" required>
+              </div>
+              <div class="form-group">
+                <label>Event Time *</label>
+                <input type="time" id="eventTime" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Venue *</label>
+              <input type="text" id="venue" placeholder="e.g., Auditorium A" required>
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="description" placeholder="Event description" rows="4"></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" id="submitBtn">Create Event</button>
+              <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Events List -->
+          <div id="eventsList" class="events-list">
+            <p>Loading events...</p>
+          </div>
+        </section>
+
+        <!-- Registrations Section -->
+        <section id="registrations" class="section">
+          <div class="section-header">
+            <h2>Event Registrations</h2>
+          </div>
+
+          <div id="registrationsList" class="registrations-list">
+            <p>Loading registrations...</p>
+          </div>
+        </section>
+
+        <!-- Password Reset Requests Section -->
+        <section id="reset-requests" class="section">
+          <div class="section-header">
+            <h2>Password Reset Requests</h2>
+          </div>
+
+          <div id="resetRequestsList" class="registrations-list">
+            <p>Loading requests...</p>
+          </div>
+        </section>
+
+        <!-- Users Section -->
+        <section id="users" class="section">
+          <div class="section-header">
+            <h2>Users</h2>
+          </div>
+
+          <div id="usersList" class="users-list">
+            <p>Loading users...</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

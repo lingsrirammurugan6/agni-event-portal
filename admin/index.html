@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Agni College of Technology</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:1rem;">
+  <div class="login-box" style="max-width:420px;width:100%;">
+    <div style="text-align:center;margin-bottom:1.8rem;">
+      <div style="width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 10px;box-shadow:var(--shadow-out);">
+        <img src="/images/logo.png" alt="ACT Logo" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.innerHTML='⚙️'">
+      </div>
+      <h1 style="font-size:1.3rem;color:var(--primary);font-weight:700;">Agni College of Technology</h1>
+      <p style="font-size:13px;color:var(--text-muted);margin-top:2px;">Admin Portal</p>
+    </div>
+    <div id="alert-area"></div>
+    <form id="adminLoginForm">
+      <div class="form-group"><label>Admin Email</label><input type="email" id="adminEmail" placeholder="admin@agniclg.edu" required></div>
+      <div class="form-group"><label>Password</label><input type="password" id="adminPassword" placeholder="Enter password" required></div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">Login to Admin Portal</button>
+    </form>
+    <div style="text-align:center;margin-top:1rem;">
+      <a href="https://agniclg.hostwdsri.in/" style="font-size:12px;color:var(--text-muted);text-decoration:none;">← Back to Main Site</a>
+    </div>
+  </div>
+  <script>
+    fetch('/api/auth/check',{credentials:'include'}).then(r=>r.json()).then(d=>{ if(d.loggedIn&&d.userType==='admin') window.location.href='/admin.html'; });
+    document.getElementById('adminLoginForm').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const email=document.getElementById('adminEmail').value.trim();
+      const password=document.getElementById('adminPassword').value;
+      const btn=document.getElementById('loginBtn');
+      const alertEl=document.getElementById('alert-area');
+      btn.textContent='Logging in...'; btn.disabled=true;
+      try{
+        const d=await fetch('/api/auth/admin-login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'include',body:JSON.stringify({email,password})}).then(r=>r.json());
+        if(d.success){ alertEl.innerHTML=`<div class="alert alert-success">✓ Login successful!</div>`; setTimeout(()=>window.location.href='/admin.html',800); }
+        else{ alertEl.innerHTML=`<div class="alert alert-error">${d.error||'Login failed.'}</div>`; }
+      }catch{ alertEl.innerHTML=`<div class="alert alert-error">Connection error.</div>`; }
+      finally{ btn.textContent='Login to Admin Portal'; btn.disabled=false; }
+    });
+  </script>
+</body>
+</html>

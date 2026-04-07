@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login — Agni College</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+    .login-box { width: 100%; max-width: 420px; }
+    .form-group { margin-bottom: 1.2rem; }
+    .btn { margin-bottom: 0.5rem; }
+    .auth-links { margin-top: 1.5rem; padding-top: 1.5rem; }
+    .auth-links a { display: block; margin-bottom: 0.8rem; }
+  </style>
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-box">
+
+    <div class="login-logo">
+      <div class="logo-circle">🎓</div>
+      <h1>Agni College</h1>
+      <p>Student Portal</p>
+    </div>
+
+    <div id="alert-area"></div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Roll Number</label>
+        <input type="text" id="rollNumber" required>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="loginBtn">Login</button>
+    </form>
+
+    <div class="auth-links">
+
+      <!-- ✅ FIXED: DIRECT REDIRECT -->
+      <a href="/first-time-setup.html">🆕 New User? Register Here</a>
+
+      <a href="/password-reset-status.html">🔑 Forgot Password?</a>
+
+      <a href="https://agniclg.hostwdsri.in/" style="color:var(--text-muted); font-size:12px;">
+        ← Back to Main Site
+      </a>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+function showAlert(msg, type) {
+  document.getElementById('alert-area').innerHTML =
+    `<div class="alert alert-${type}">${msg}</div>`;
+}
+
+// LOGIN
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const rollNumber = document.getElementById('rollNumber').value.trim();
+  const password = document.getElementById('password').value;
+  const btn = document.getElementById('loginBtn');
+
+  btn.textContent = 'Logging in...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ rollNumber, password })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      window.location.href = '/dashboard.html';
+    } else {
+      showAlert(data.error || 'Login failed', 'error');
+    }
+
+  } catch {
+    showAlert('Connection error', 'error');
+  }
+
+  btn.textContent = 'Login';
+  btn.disabled = false;
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal - Agni College</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <style>
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 90%;
+    }
+    .login-box h1 {
+      text-align: center;
+      color: #667eea;
+      margin-bottom: 30px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+    }
+    .btn-login {
+      width: 100%;
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 20px;
+    }
+    .btn-login:hover { background: #5568d3; }
+    .login-alert {
+      padding: 12px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+      display: none;
+    }
+    .login-alert.error {
+      background: #ffe3e3;
+      color: #c92a2a;
+      border: 1px solid #ff6b6b;
+    }
+    #loginPage { display: flex; }
+    #dashboardPage { display: none; }
+    #dashboardPage.show { display: flex; }
+    .search-bar {
+      margin-bottom: 20px;
+    }
+    .search-bar input {
+      width: 100%;
+      max-width: 400px;
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN PAGE -->
+  <div id="loginPage" class="login-container">
+    <div class="login-box">
+      <h1>🎓 Admin Login</h1>
+      <div id="loginAlert" class="login-alert"></div>
+      <form id="adminLoginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="adminEmail" placeholder="admin@agniclg.edu" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="adminPassword" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn-login">Login</button>
+      </form>
+      <p style="text-align:center; margin-top:20px; font-size:12px; color:#999;">
+        Default: admin@agniclg.edu / admin123
+      </p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="dashboardPage" class="admin-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>🎓 Admin Panel</h1>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" onclick="openTab(event, 'events')">
+          <span class="icon">📅</span>
+          <span class="label">Events</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openTab(event, 'registrations')">
+          <span class="icon">📝</span>
+          <span class="label">Registrations</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openTab(event, 'password-resets')">
+          <span class="icon">🔐</span>
+          <span class="label">Password Resets</span>
+        </a>
+        <a href="#" class="nav-item" onclick="openTab(event, 'users')">
+          <span class="icon">👥</span>
+          <span class="label">Users</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="admin-header">
+        <h2 id="pageTitle">📅 Events</h2>
+      </header>
+
+      <div class="content-area">
+        <!-- EVENTS TAB -->
+        <div id="events-tab" class="tab-content active">
+          <div class="tab-header">
+            <h2>📅 Events Management</h2>
+            <button class="btn-primary" onclick="openCreateEventForm()">+ Create Event</button>
+          </div>
+          <div class="search-bar">
+            <input type="text" id="eventsSearch" placeholder="🔍 Search events...">
+          </div>
+          <div id="events-container" class="events-container">
+            <p>Loading...</p>
+          </div>
+
+          <!-- Create Event Modal -->
+          <div id="createEventForm" class="modal" style="display:none;">
+            <div class="modal-content">
+              <span class="close" onclick="closeCreateEventForm()">&times;</span>
+              <h2>Create New Event</h2>
+              <form id="eventForm" onsubmit="createEvent(event)">
+                <div class="form-group">
+                  <label>Event Name *</label>
+                  <input type="text" id="eventName" required>
+                </div>
+                <div class="form-group">
+                  <label>Event Date *</label>
+                  <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                  <label>Event Time *</label>
+                  <input type="time" id="eventTime" required>
+                </div>
+                <div class="form-group">
+                  <label>Venue *</label>
+                  <input type="text" id="eventVenue" required>
+                </div>
+                <div class="form-group">
+                  <label>Description</label>
+                  <textarea id="eventDescription" rows="3"></textarea>
+                </div>
+                <div class="form-buttons">
+                  <button type="submit" class="btn-primary">Create Event</button>
+                  <button type="button" class="btn-secondary" onclick="closeCreateEventForm()">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- REGISTRATIONS TAB -->
+        <div id="registrations-tab" class="tab-content">
+          <h2>📝 All Registrations</h2>
+          <div class="search-bar">
+            <input type="text" id="regsSearch" placeholder="🔍 Search registrations...">
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Roll/Name</th>
+                  <th>Event</th>
+                  <th>Type</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody id="registrations-tbody">
+                <tr><td colspan="5">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PASSWORD RESETS TAB -->
+        <div id="password-resets-tab" class="tab-content">
+          <h2>🔐 Password Reset Requests</h2>
+          <div id="resets-container">
+            <p>Loading...</p>
+          </div>
+        </div>
+
+        <!-- USERS TAB -->
+        <div id="users-tab" class="tab-content">
+          <h2>👥 All Users</h2>
+          <div class="search-bar">
+            <input type="text" id="usersSearch" placeholder="🔍 Search users...">
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Roll Number</th>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Department</th>
+                </tr>
+              </thead>
+              <tbody id="users-tbody">
+                <tr><td colspan="5">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="alert"></div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

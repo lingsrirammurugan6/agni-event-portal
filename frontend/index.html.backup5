@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Login — Agni College</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+    .login-box { width: 100%; max-width: 420px; }
+    .form-group { margin-bottom: 1.2rem; }
+    .btn { margin-bottom: 0.5rem; }
+    .auth-links { margin-top: 1.5rem; padding-top: 1.5rem; }
+    .auth-links a { display: block; margin-bottom: 0.8rem; }
+  </style>
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-box">
+
+    <div class="login-logo">
+      <div class="logo-circle">🎓</div>
+      <h1>Agni College</h1>
+      <p>Student Portal</p>
+    </div>
+
+    <div id="alert-area"></div>
+
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+      <div class="form-group">
+        <label>Roll Number</label>
+        <input type="text" id="rollNumber" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">Login</button>
+    </form>
+
+    <div class="auth-links">
+      <a href="#" id="newUserLink">🆕 New User? Register Here</a>
+      <a href="/password-reset-status.html">🔑 Forgot Password?</a>
+      <a href="https://agniclg.hostwdsri.in/" style="font-size:12px;">← Back to Main Site</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- NEW USER MODAL -->
+<div class="modal-overlay" id="newUserModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>🆕 New Student Registration</h2>
+      <button class="modal-close" onclick="closeModal('newUserModal')">✕</button>
+    </div>
+
+    <div id="modal-alert"></div>
+
+    <form id="newUserForm">
+      <div class="form-group">
+        <label>Roll Number</label>
+        <input type="text" id="newRollNumber" required>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="verifyBtn">
+        Verify & Continue →
+      </button>
+
+      <button type="button" class="btn btn-secondary" onclick="closeModal('newUserModal')">
+        Cancel
+      </button>
+    </form>
+  </div>
+</div>
+
+<script>
+
+function showAlert(msg, type, containerId) {
+  document.getElementById(containerId).innerHTML =
+    `<div class="alert alert-${type}">${msg}</div>`;
+}
+
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+document.getElementById('newUserLink').onclick = (e) => {
+  e.preventDefault();
+  openModal('newUserModal');
+};
+
+document.getElementById('newUserModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('newUserModal');
+});
+
+
+// 🔐 LOGIN
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const rollNumber = document.getElementById('rollNumber').value.trim();
+  const password = document.getElementById('password').value;
+  const btn = document.getElementById('loginBtn');
+
+  btn.textContent = 'Logging in...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ rollNumber, password })
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      window.location.href = '/dashboard.html';
+    } else {
+      showAlert(data.error || 'Login failed', 'error', 'alert-area');
+    }
+
+  } catch {
+    showAlert('Connection error', 'error', 'alert-area');
+  }
+
+  btn.textContent = 'Login';
+  btn.disabled = false;
+});
+
+
+// 🆕 NEW USER VERIFY (FIXED)
+document.getElementById('newUserForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const rollNumber = document.getElementById('newRollNumber').value.trim();
+  const btn = document.getElementById('verifyBtn');
+
+  btn.textContent = 'Verifying...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('/api/auth/check-user', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({ rollNumber })
+    });
+
+    const data = await res.json();
+
+    if (!data.exists) {
+      showAlert('Invalid roll number. Contact admin.', 'error', 'modal-alert');
+    } 
+    else if (data.hasPassword) {
+      showAlert('Account already registered. Please login.', 'warning', 'modal-alert');
+    } 
+    else {
+      // ✅ ONLY REDIRECT (NO LOGIN CALL)
+      window.location.href = `/first-time-setup.html?roll=${rollNumber}`;
+    }
+
+  } catch {
+    showAlert('Connection error', 'error', 'modal-alert');
+  }
+
+  btn.textContent = 'Verify & Continue →';
+  btn.disabled = false;
+});
+
+</script>
+
+</body>
+</html>

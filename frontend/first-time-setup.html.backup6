@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>First Time Setup</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="login-page">
+  <div class="login-box">
+
+    <h2>First Time Registration</h2>
+
+    <div id="alert-area"></div>
+
+    <div id="verifySection">
+      <input id="rollNumber" placeholder="Enter Roll Number">
+      <button onclick="verify()">Verify</button>
+    </div>
+
+    <form id="form" style="display:none;">
+      <input id="fullName" placeholder="Full Name">
+      <input id="department" placeholder="Department">
+      <input id="email" placeholder="Email">
+      <input id="phoneNumber" placeholder="Phone">
+      <input id="joiningYear" placeholder="Joining Year">
+      <input id="endingYear" placeholder="Ending Year">
+      <input id="password" placeholder="Password" type="password">
+
+      <button type="submit">Register</button>
+    </form>
+
+  </div>
+</div>
+
+<script>
+
+function alertMsg(msg){
+  document.getElementById('alert-area').innerText = msg;
+}
+
+async function verify(){
+  const roll = document.getElementById("rollNumber").value;
+
+  const res = await fetch("/api/auth/check-user", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({rollNumber:roll})
+  });
+
+  const data = await res.json();
+
+  if(!data.exists){
+    alertMsg("Invalid roll number");
+  }
+  else if(data.hasPassword){
+    alertMsg("Already registered. Login.");
+  }
+  else{
+    document.getElementById("verifySection").style.display="none";
+    document.getElementById("form").style.display="block";
+  }
+}
+
+document.getElementById("form").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+
+  const body = {
+    rollNumber: document.getElementById("rollNumber").value,
+    fullName: fullName.value,
+    department: department.value,
+    email: email.value,
+    phoneNumber: phoneNumber.value,
+    joiningYear: joiningYear.value,
+    endingYear: endingYear.value,
+    password: password.value
+  };
+
+  const res = await fetch("/api/auth/first-time-setup",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify(body)
+  });
+
+  const data = await res.json();
+
+  if(data.success){
+    alert("Registration success");
+    window.location.href="/index.html";
+  }else{
+    alertMsg(data.error);
+  }
+});
+
+</script>
+
+</body>
+</html>

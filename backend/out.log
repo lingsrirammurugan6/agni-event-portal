@@ -1,0 +1,5558 @@
+Loading API routes...
+Loading admin routes...
+Loading student routes...
+✓ All routes loaded
+Loading password reset routes...
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+Events fetched: 3
+GET /api/student/profile
+Profile fetched for user: 2
+Events fetched: 3
+GET /api/admin/registrations
+Registrations found: 5
+GET /api/admin/users
+Users found: 2
+Loading API routes...
+Loading admin routes...
+Loading student routes...
+Loading password reset routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/admin/registrations
+Events fetched: 3
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+Registrations found: 5
+GET /api/admin/users
+✅ Found 0 reset requests
+Users found: 2
+Events fetched: 3
+GET /api/student/profile
+Profile fetched for user: 2
+Events fetched: 3
+GET /api/student/profile
+Profile fetched for user: 2
+GET /api/admin/registrations
+Events fetched: 3
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+Registrations found: 5
+GET /api/admin/users
+✅ Found 0 reset requests
+Users found: 2
+Events fetched: 3
+GET /api/admin/registrations
+Registrations found: 5
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+✅ Found 0 reset requests
+GET /api/admin/users
+Users found: 2
+Events fetched: 3
+GET /api/student/profile
+Profile fetched for user: 2
+Events fetched: 3
+GET /api/student/profile
+Profile fetched for user: 2
+Loading API routes...
+Loading admin routes...
+Loading student routes...
+Loading password reset routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+Events fetched: 3
+GET /api/student/profile
+Profile fetched for user: 2
+📍 Password reset request for roll number: 21ECE001
+✓ Query results: [
+  {
+    user_id: 2,
+    full_name: 'Sriram',
+    email: 'lingsrirammurugan6@gmail.com'
+  }
+]
+✓ Student found: Sriram ID: 2
+📝 Creating password reset request...
+✅ Password reset request created! ID: 1
+GET /api/admin/registrations
+Events fetched: 3
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+Registrations found: 5
+GET /api/admin/users
+✅ Found 1 reset requests
+   - Sriram (21ECE001): pending
+Users found: 2
+📍 POST /api/admin/approve-password-reset
+Request ID: 1
+✅ Password reset approved for request: 1
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+✅ Found 1 reset requests
+   - Sriram (21ECE001): approved
+Events fetched: 3
+GET /api/student/profile
+Profile fetched for user: 2
+Events fetched: 3
+GET /api/student/profile
+Profile fetched for user: 2
+📍 Password reset request for roll number: 21ECE001
+✓ Query results: [
+  {
+    user_id: 2,
+    full_name: 'Sriram',
+    email: 'lingsrirammurugan6@gmail.com'
+  }
+]
+✓ Student found: Sriram ID: 2
+📝 Creating password reset request...
+✅ Password reset request created! ID: 2
+GET /api/admin/registrations
+Events fetched: 3
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+Registrations found: 5
+GET /api/admin/users
+✅ Found 2 reset requests
+   - Sriram (21ECE001): pending
+   - Sriram (21ECE001): approved
+Users found: 2
+📍 POST /api/admin/approve-password-reset
+Request ID: 2
+✅ Password reset approved for request: 2
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+✅ Found 2 reset requests
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+📍 Password reset request for roll number: 21ECE001
+✓ Query results: [
+  {
+    user_id: 2,
+    full_name: 'Sriram',
+    email: 'lingsrirammurugan6@gmail.com'
+  }
+]
+✓ Student found: Sriram ID: 2
+📝 Creating password reset request...
+✅ Password reset request created! ID: 3
+📍 Password reset request for roll number: 21ECE001
+✓ Query results: [
+  {
+    user_id: 2,
+    full_name: 'Sriram',
+    email: 'lingsrirammurugan6@gmail.com'
+  }
+]
+✓ Student found: Sriram ID: 2
+📝 Creating password reset request...
+✅ Password reset request created! ID: 4
+Events fetched: 3
+GET /api/admin/registrations
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+Registrations found: 5
+GET /api/admin/users
+✅ Found 4 reset requests
+   - Sriram (21ECE001): pending
+   - Sriram (21ECE001): pending
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+Users found: 2
+📍 POST /api/admin/approve-password-reset
+Request ID: 4
+✅ Password reset approved for request: 4
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+✅ Found 4 reset requests
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): pending
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+Loading API routes...
+Loading admin routes...
+Loading student routes...
+Loading password reset routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+📍 Password reset request for roll number: 21ECE001
+✓ Query results: [
+  {
+    user_id: 2,
+    full_name: 'Sriram',
+    email: 'lingsrirammurugan6@gmail.com'
+  }
+]
+✓ Student found: Sriram ID: 2
+📝 Creating password reset request...
+✅ Password reset request created! ID: 5
+GET /api/admin/registrations
+Events fetched: 3
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+Registrations found: 5
+GET /api/admin/users
+✅ Found 5 reset requests
+   - Sriram (21ECE001): pending
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): pending
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+Users found: 2
+✓ Password reset rejected for request: 3
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+✅ Found 4 reset requests
+   - Sriram (21ECE001): pending
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+📍 POST /api/admin/approve-password-reset
+Request ID: 5
+✅ Password reset approved for request: 5
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+✅ Found 4 reset requests
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+📍 Password reset request for roll number: 21ECE001
+✓ Query results: [
+  {
+    user_id: 2,
+    full_name: 'Sriram',
+    email: 'lingsrirammurugan6@gmail.com'
+  }
+]
+✓ Student found: Sriram ID: 2
+📝 Creating password reset request...
+✅ Password reset request created! ID: 6
+GET /api/admin/registrations
+Events fetched: 3
+Registrations found: 5
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+GET /api/admin/users
+✅ Found 5 reset requests
+   - Sriram (21ECE001): pending
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+Users found: 2
+📍 POST /api/admin/approve-password-reset
+Request ID: 6
+✅ Password reset approved for request: 6
+📍 GET /api/admin/password-reset-requests
+🔍 Executing query...
+✅ Found 5 reset requests
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+   - Sriram (21ECE001): approved
+✓ Password reset completed
+Events fetched: 3
+GET /api/student/profile
+Profile fetched for user: 2
+Loading API routes...
+Loading auth routes...
+Loading admin routes...
+Loading student routes...
+Loading password reset routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+Events fetched: 3
+Events fetched: 3
+Events fetched: 3
+Events fetched: 3
+Events fetched: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/login
+❌ Wrong password for: 21ECE001
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+POST /api/auth/login
+❌ Wrong password for: 21ECE001
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+✓ User logged out
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 2
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/events
+✓ Events fetched: 3
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 2
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 2
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 2
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 2
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+POST /api/auth/login
+❌ Student not found: 312825106025
+POST /api/auth/login
+❌ Wrong password for: 21ECE001
+POST /api/auth/login
+❌ Wrong password for: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+POST /api/registrations/guest
+✓ Guest registered for event: 5
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 6
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/check-user
+User found: 312825106025 Has password: false
+GET /api/events
+✓ Events fetched: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+✓ User logged out
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/check-user
+User found: 312825106025 Has password: false
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/events
+✓ Events fetched: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+POST /api/auth/request-password-reset
+✓ Password reset requested for: 21ECE001
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+POST /api/admin/approve-password-reset
+✓ Password reset approved for request: 7
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/auth/check-reset-status
+✓ Reset status checked: approved
+POST /api/auth/reset-password-with-token
+✓ Password reset completed
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 6
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 6
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 6
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+✓ User logged out
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+✓ User logged out
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+✓ User logged out
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+POST /api/registrations/guest
+✓ Guest registered for event: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+DELETE /api/registrations/:eventId
+✓ Student unregistered from event: 5
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+PUT /api/student/profile
+✓ Profile updated for user: 2
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+POST /api/registrations
+POST /api/registrations
+POST /api/registrations
+✓ Student registered for event: 5
+GET /api/events
+GET /api/registrations/my
+✓ Events fetched: 3
+✓ My registrations fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+POST /api/registrations
+POST /api/registrations
+POST /api/registrations
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/admin/registrations
+GET /api/events
+✓ Events fetched: 3
+✓ User logged out
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+POST /api/registrations
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+DELETE /api/registrations/:eventId
+✓ Student unregistered from event: 4
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/events
+✓ Events fetched: 3
+DELETE /api/registrations/:eventId
+✓ Student unregistered from event: 5
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+POST /api/registrations
+✓ Student registered for event: 4
+GET /api/events
+GET /api/registrations/my
+✓ Events fetched: 3
+✓ My registrations fetched: 2
+POST /api/registrations
+POST /api/registrations
+✓ Student registered for event: 5
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/events
+✓ Events fetched: 3
+✓ User logged out
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+POST /api/registrations
+POST /api/registrations
+POST /api/registrations
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+POST /api/registrations
+✓ User logged out
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+POST /api/auth/login
+❌ Student not found: 21EC001
+POST /api/auth/login
+❌ Student not found: 21EC001
+POST /api/auth/login
+❌ Student not found: 21EC001
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+POST /api/registrations
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+POST /api/registrations
+POST /api/registrations
+GET /api/events
+GET /api/student/profile
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+GET /api/events
+✓ Events fetched: 3
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/registrations
+GET /api/admin/users
+✓ User logged out
+POST /api/auth/check-user
+User found: 312825106056 Has password: false
+POST /api/auth/check-user
+User found: 312825106056 Has password: false
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+✓ User logged out
+GET /api/events
+✓ Events fetched: 3
+POST /api/registrations/guest
+✓ Guest registered for event: 2 Serial: 8
+GET /api/admin/registrations
+✓ Registrations fetched: 8
+POST /api/auth/check-user
+User found: 312825106056 Has password: false
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 8
+GET /api/events
+✓ Events fetched: 3
+DELETE /api/events/:id
+✓ Event deleted: 5
+GET /api/events
+✓ Events fetched: 2
+DELETE /api/events/:id
+✓ Event deleted: 2
+GET /api/events
+✓ Events fetched: 1
+DELETE /api/events/:id
+✓ Event deleted: 4
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+POST /api/auth/first-time-setup
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+GET /api/admin/password-reset-requests
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+GET /api/admin/password-reset-requests
+POST /api/auth/check-user
+User not found: 312052106003
+GET /api/admin/users
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/registrations
+POST /api/auth/check-user
+User not found: 312052106003
+POST /api/auth/check-user
+User not found: 312052106003
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/events
+✓ Events fetched: 0
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Events fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 0
+GET /api/registrations/my
+✓ My registrations fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/registrations/my
+✓ My registrations fetched: 0
+GET /api/registrations/my
+✓ My registrations fetched: 0
+GET /api/registrations/my
+✓ My registrations fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+✓ User logged out
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/events
+✓ Events fetched: 0
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 0
+GET /api/events
+✓ Events fetched: 0
+✓ User logged out
+GET /api/events
+✓ Events fetched: 0
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/events
+✓ Total events in DB: 0
+No events found
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Total events in DB: 0
+No events found
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Total events in DB: 0
+No events found
+GET /api/registrations/my
+✓ My registrations fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Total events in DB: 0
+No events found
+✓ User logged out
+GET /api/admin/users
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Total events in DB: 0
+No events found
+GET /api/admin/registrations
+✓ Registrations found: 0
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 0
+No events found
+GET /api/admin/registrations
+✓ Registrations found: 0
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ Users found: 65
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ Users found: 65
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ Users found: 65
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+✓ Registrations found: 0
+GET /api/events
+✓ Total events in DB: 0
+No events found
+GET /api/admin/registrations
+✓ Registrations found: 0
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ Users found: 65
+GET /api/admin/password-reset-requests
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 0
+No events found
+GET /api/admin/registrations
+✓ Registrations found: 0
+GET /api/admin/registrations
+✓ Registrations found: 0
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ Users found: 65
+GET /api/student/profile
+GET /api/registrations/my
+GET /api/events
+✓ Total events in DB: 0
+No events found
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+✓ Registrations found: 0
+GET /api/admin/registrations
+✓ Registrations found: 0
+GET /api/admin/password-reset-requests
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+✓ User logged out
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+POST /api/registrations
+✓ Student registered for event: 6 Serial: 1
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/registrations
+✓ Student registered for event: 7 Serial: 2
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/registrations
+✓ Student registered for event: 8 Serial: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/registrations/my
+✓ My registrations fetched: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+✓ Registrations found: 3
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ Users found: 65
+✓ User logged out
+POST /api/auth/request-password-reset
+✓ Password reset requested for: 21ECE001
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/admin/registrations
+✓ Registrations found: 3
+GET /api/admin/password-reset-requests
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ Users found: 65
+GET /api/admin/password-reset-requests
+POST /api/auth/check-user
+User found: 312825106025 Has password: false
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 3
+DELETE /api/registrations/:eventId
+✓ Student unregistered from event: 6
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+✓ User logged out
+POST /api/auth/check-user
+User found: 312825106025 Has password: false
+POST /api/auth/request-password-reset
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+✓ Registrations found: 2
+GET /api/admin/password-reset-requests
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+✓ Registrations found: 2
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/registrations/guest
+✓ Guest registered for event: 7 Serial: 4
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/registrations/guest
+✓ Guest registered for event: 6 Serial: 5
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/student/profile
+DELETE /api/registrations/:eventId
+✓ Student unregistered from event: 7
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/registrations
+✓ Student registered for event: 6 Serial: 6
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 2
+GET /api/registrations/my
+✓ My registrations fetched: 2
+✓ User logged out
+POST /api/auth/check-user
+User not found: 31825106001
+POST /api/auth/check-user
+User not found: 31825106001
+POST /api/auth/check-user
+User found: 312825106001 Has password: false
+POST /api/auth/request-password-reset
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/admin/users
+GET /api/admin/users
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+✓ Registrations found: 4
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+✓ Registrations found: 4
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+✓ Registrations found: 4
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+✓ Registrations found: 4
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/admin/registrations
+✓ Registrations found: 4
+GET /api/admin/password-reset-requests
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+✓ Registrations found: 4
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312852106025
+POST /api/auth/check-user
+User found: 312825106025 Has password: false
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+POST /api/registrations
+GET /api/registrations/my
+✓ My registrations fetched: 2
+DELETE /api/registrations/:eventId
+✓ Student unregistered from event: 6
+GET /api/registrations/my
+GET /api/events
+✓ My registrations fetched: 1
+✓ Total events in DB: 3
+✓ Events formatted: 3
+DELETE /api/registrations/:eventId
+✓ Student unregistered from event: 8
+GET /api/registrations/my
+✓ My registrations fetched: 0
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/registrations
+✓ Student registered for event: 6 Serial: 6
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+✓ User logged out
+POST /api/auth/request-password-reset
+GET /api/auth/check-reset-status
+✓ Reset status checked: pending
+GET /api/admin/users
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+✓ Registrations found: 3
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+✓ Registrations found: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+✓ Registrations found: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+✓ Registrations found: 3
+GET /api/admin/password-reset-requests
+GET /api/admin/password-reset-requests
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+✓ Users found: 65
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+✓ Registrations found: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 1
+DELETE /api/registrations/:eventId
+✓ Student unregistered from event: 6
+GET /api/registrations/my
+GET /api/events
+✓ My registrations fetched: 0
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/registrations
+✓ Student registered for event: 6 Serial: 6
+GET /api/events
+GET /api/registrations/my
+✓ Total events in DB: 3
+✓ Events formatted: 3
+✓ My registrations fetched: 1
+POST /api/registrations
+POST /api/registrations
+POST /api/registrations
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+GET /api/admin/users
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+GET /api/admin/users
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+GET /api/admin/users
+GET /api/admin/users
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/admin/users
+✓ User logged out
+✓ User logged out
+✓ User logged out
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/admin/users
+GET /api/admin/users
+GET /api/admin/users
+✓ User logged out
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/registrations
+POST /api/registrations
+POST /api/registrations
+GET /api/registrations/my
+GET /api/student/profile
+GET /api/registrations/my
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+GET /api/admin/registrations
+GET /api/admin/password-reset-requests
+GET /api/admin/password-reset-requests
+GET /api/admin/registrations
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Domain: https://student.agniclg.hostwdsri.in
+✓ Database connected
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/login
+✓ Student login successful: 21ECE001
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+POST /api/auth/admin-login
+✓ Admin login successful: admin@agniclg.edu
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users found: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User not found: 312052106025
+POST /api/auth/check-user
+User found: 312825106025 Has password: false
+POST /api/auth/first-time-setup
+✓ First-time setup completed for: 312825106025
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/login
+✓ First-time user, redirecting to setup: 312825106025
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/registrations
+✓ Student registered for event: 7 Serial: 7
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations fetched: 1
+GET /api/registrations/my
+✓ My registrations fetched: 1
+DELETE /api/registrations/:eventId
+✓ Student unregistered from event: 7
+GET /api/registrations/my
+✓ My registrations fetched: 0
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/login
+POST /api/auth/login
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/events
+✓ Total events in DB: 3
+✓ Events formatted: 3
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+POST /api/admin/approve-password-reset
+✓ Password reset approved, request_id: 8
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+POST /api/admin/events
+✓ Event created, id: 9
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 21 → 1
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 18 → 1
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 17 → 1
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+POST /api/auth/login
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 21 → 0
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 21 → 1
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/users
+✓ Users fetched: 65
+POST /api/auth/login
+POST /api/auth/request-password-reset
+✓ Password reset requested for roll: 21ECE001
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 6
+POST /api/admin/approve-password-reset
+✓ Password reset approved, request_id: 9
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 6
+POST /api/auth/reset-password-with-token
+✓ Password reset completed for user: 2
+POST /api/auth/login
+✓ Student login: 21ECE001
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 2
+✓ User logged out
+POST /api/auth/login
+✓ Student login: 21ECE001
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+POST /api/registrations
+GET /api/registrations/my
+✓ My registrations: 1
+POST /api/registrations
+POST /api/registrations
+DELETE /api/registrations/:eventId
+✓ Unregistered from event: 6
+GET /api/registrations/my
+✓ My registrations: 0
+✓ User logged out
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 2
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 18 → 0
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 18 → 1
+GET /api/admin/registrations
+✓ Registrations fetched: 2
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 2
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 2
+GET /api/admin/registrations
+✓ Registrations fetched: 2
+✓ User logged out
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/admin/registrations
+✓ Registrations fetched: 2
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 2
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+POST /api/registrations/guest
+✓ Guest registered. Token: REG-TECH-SYMPOSI-001
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+POST /api/auth/login
+✓ Student login: 21ECE001
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+GET /api/registrations/my
+✓ Total events in DB: 4
+✓ Events formatted: 4
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/student/profile
+✓ Profile fetched for user: 2
+POST /api/registrations
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+POST /api/registrations
+✓ Student registered. Token: REG-CULTURAL-FES-001
+POST /api/registrations
+✓ Student registered. Token: REG-CULTURALS-001
+POST /api/registrations
+✓ Student registered. Token: REG-WORKSHOP-AI-001
+POST /api/registrations
+✓ Student registered. Token: REG-TECH-SYMPOSI-002
+GET /api/registrations/my
+✓ My registrations: 4
+GET /api/registrations/my
+✓ My registrations: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/users
+✓ Users fetched: 65
+✓ User logged out
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+POST /api/auth/login
+✓ Student login: 21ECE001
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+GET /api/registrations/my
+✓ My registrations: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+POST /api/registrations
+POST /api/registrations
+POST /api/registrations
+GET /api/registrations/my
+✓ My registrations: 4
+GET /api/registrations/my
+✓ My registrations: 4
+GET /api/registrations/my
+✓ My registrations: 4
+GET /api/registrations/my
+✓ My registrations: 4
+GET /api/registrations/my
+✓ My registrations: 4
+GET /api/registrations/my
+✓ My registrations: 4
+✓ User logged out
+POST /api/auth/login
+POST /api/auth/login
+POST /api/auth/login
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/admin/registrations
+✓ Registrations fetched: 7
+DELETE /api/admin/registrations/:id
+✓ Registration deleted: 18
+DELETE /api/admin/registrations/:id
+✓ Registration deleted: 17
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 27 → 1
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 27 → 0
+DELETE /api/admin/registrations/:id
+✓ Registration deleted: 27
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 23 → 1
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 24 → 1
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 25 → 1
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 26 → 1
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 26 → 0
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 25 → 0
+POST /api/auth/login
+POST /api/auth/login
+POST /api/auth/request-password-reset
+✓ Password reset requested for roll: 312825106025
+POST /api/auth/login
+✓ Student login: 21ECE001
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+GET /api/registrations/my
+✓ Total events in DB: 4
+✓ Events formatted: 4
+✓ My registrations: 3
+✓ User logged out
+✓ User logged out
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+POST /api/auth/login
+✓ Student login: 21ECE001
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 3
+✓ Total events in DB: 4
+✓ Events formatted: 4
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 6
+POST /api/admin/approve-password-reset
+✓ Password reset approved, request_id: 10
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 6
+POST /api/auth/login
+✓ User logged out
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+POST /api/auth/login
+✓ Student login: 21ECE001
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+GET /api/registrations/my
+✓ Total events in DB: 4
+✓ Events formatted: 4
+✓ My registrations: 3
+DELETE /api/registrations/:eventId
+✓ Unregistered from event: 7
+GET /api/registrations/my
+✓ My registrations: 2
+DELETE /api/registrations/:eventId
+✓ Unregistered from event: 9
+GET /api/registrations/my
+✓ My registrations: 1
+DELETE /api/registrations/:eventId
+✓ Unregistered from event: 8
+GET /api/registrations/my
+✓ My registrations: 0
+POST /api/registrations
+✓ Student registered. Token: REG-CULTURAL-FES-001
+POST /api/registrations
+✓ Student registered. Token: REG-CULTURALS-001
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/student/profile
+✓ Profile fetched for user: 2
+✓ User logged out
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 29 → 1
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 28 → 1
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 29 → 0
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 28 → 0
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 23 → 0
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 6
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/events
+✓ Total events in DB: 4
+✓ Events formatted: 4
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 6
+POST /api/admin/events
+✓ Event created, id: 10
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+POST /api/registrations/guest
+✓ Guest registered. Token: REG-GAYATHIRI-TE-001
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+POST /api/admin/registrations/:id/attend
+✓ Attendance updated for registration: 30 → 1
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 6
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+POST /api/auth/login
+✓ Student login: 21ECE001
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/registrations/my
+✓ My registrations: 2
+✓ User logged out
+✓ User logged out
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+POST /api/auth/request-password-reset
+✓ Password reset requested for roll: 21ECE001
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+POST /api/auth/login
+✓ Student login: 21ECE001
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations: 2
+✓ User logged out
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/admin/users
+✓ Users fetched: 65
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+POST /api/auth/first-time-setup
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+POST /api/auth/first-time-setup
+POST /api/auth/login
+POST /api/auth/first-time-setup
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Incoming setup: {
+  rollNumber: '312825106025',
+  fullName: 'Lingsriram.V',
+  department: 'ECE',
+  email: 'lingsrirammurugan6@gmail.com',
+  phoneNumber: '8838221139',
+  joiningYear: '2025',
+  endingYear: '2026',
+  password: 'Sriram@6677'
+}
+Incoming setup: {
+  rollNumber: '312825106025',
+  fullName: 'Lingsriram.V',
+  department: 'ECE',
+  email: 'trackerofguna@gmail.com',
+  phoneNumber: '8838221139',
+  joiningYear: '2025',
+  endingYear: '2026',
+  password: 'Sriram@6677'
+}
+Update result: ResultSetHeader {
+  fieldCount: 0,
+  affectedRows: 1,
+  insertId: 0,
+  info: 'Rows matched: 1  Changed: 1  Warnings: 0',
+  serverStatus: 2,
+  warningStatus: 0,
+  changedRows: 1
+}
+Loading auth routes...
+Loading admin routes...
+✓ Server running on port 3000
+SESSION SET: 27
+SESSION CHECK: Session {
+  cookie: {
+    path: '/',
+    _expires: 2026-03-25T22:37:06.626Z,
+    originalMaxAge: 3600000,
+    httpOnly: true,
+    secure: false,
+    sameSite: 'lax'
+  },
+  userId: 27
+}
+SESSION SET: 27
+SESSION CHECK: Session {
+  cookie: {
+    path: '/',
+    _expires: 2026-03-25T22:37:30.785Z,
+    originalMaxAge: 3600000,
+    httpOnly: true,
+    secure: false,
+    sameSite: 'lax'
+  },
+  userId: 27
+}
+Loading auth routes...
+Loading admin routes...
+✓ Server running on port 3000
+SESSION SET: 27
+SESSION CHECK: Session {
+  cookie: {
+    path: '/',
+    _expires: 2026-03-25T22:42:24.315Z,
+    originalMaxAge: 3600000,
+    httpOnly: true,
+    secure: true,
+    sameSite: 'none'
+  },
+  userId: 27
+}
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 21ECE001 Session: 2
+GET /api/auth/check session: 2 student
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 2
+✓ Total events in DB: 5
+✓ Events formatted: 5
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/events
+✓ Events formatted: 5
+GET /api/events
+✓ Events formatted: 5
+GET /api/events
+✓ Events formatted: 5
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 21ECE001 Session: 2
+GET /api/auth/check session: 2 student
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 2
+✓ Events formatted: 5
+GET /api/auth/check session: 2 student
+GET /api/events
+✓ Events formatted: 5
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 2 student
+GET /api/events
+✓ Events formatted: 5
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 5
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 5
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 5
+GET /api/registrations/my
+✓ My registrations: 0
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 21ECE001 Session: 2
+GET /api/auth/check session: 2 student
+GET /api/events
+✓ Events formatted: 5
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 5
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 0
+✓ Events formatted: 5
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+POST /api/registrations
+✓ Student registered. Token: REG-GAYATHIRI-TE-002
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 5
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 5
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+GET /api/registrations/my
+DELETE /api/registrations/:eventId
+DELETE /api/registrations/:eventId
+POST /api/registrations
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 4
+GET /api/registrations/my
+✓ My registrations: 1
+POST /api/registrations
+✓ Student registered. Token: REG-TECH-SYMPOSI-002
+GET /api/registrations/my
+✓ My registrations: 2
+DELETE /api/registrations/:eventId
+✓ Unregistered from event: 10
+GET /api/registrations/my
+✓ My registrations: 1
+DELETE /api/registrations/:eventId
+✓ Unregistered from event: 6
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+GET /api/auth/check session: 27 student
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 4
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+POST /api/admin/approve-password-reset
+✓ Reset approved: 11
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+✓ Admin events fetched: 5
+✓ Event deleted: 10
+✓ Admin events fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/users
+✓ Users fetched: 65
+✓ Admin events fetched: 4
+✓ Admin events fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+✓ Admin events fetched: 4
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 4
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+✓ Admin events fetched: 4
+GET /api/auth/check session: 1 admin
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+✓ Attendance updated: 28 → 1
+✓ Attendance updated: 29 → 1
+✓ Attendance updated: 23 → 1
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+✓ Admin events fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+✓ Admin events fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+✓ Admin events fetched: 4
+GET /api/events
+✓ Events formatted: 4
+POST /api/registrations/guest
+✓ Guest registered. Token: REG-WORKSHOP-AI-001
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+✓ Registration deleted: 33
+✓ Admin events fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/student/profile
+GET /api/registrations/my
+GET /api/student/profile
+GET /api/events
+✓ Events formatted: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 3
+✓ Admin events fetched: 4
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+POST /api/auth/login
+GET /api/auth/check session: undefined undefined
+POST /api/auth/first-time-setup {
+  rollNumber: '312825106056',
+  fullName: 'Thava Selvan E',
+  department: 'ECE',
+  email: 'lingsrirammurugan6@gmail.com',
+  phoneNumber: '2222222222',
+  joiningYear: '2025',
+  endingYear: '2029',
+  password: 'nira123'
+}
+POST /api/auth/first-time-setup {
+  rollNumber: '312825106056',
+  fullName: 'Thava Selvan E',
+  department: 'ECE',
+  email: 'lingsriram@gmail.com',
+  phoneNumber: '2222222222',
+  joiningYear: '2025',
+  endingYear: '2029',
+  password: 'nira123'
+}
+✓ First-time setup done: 312825106056
+GET /api/auth/check session: 58 student
+GET /api/registrations/my
+GET /api/events
+✓ My registrations: 0
+✓ Events formatted: 4
+POST /api/registrations
+✓ Student registered. Token: REG-TECH-SYMPOSI-002
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: 1 admin
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+POST /api/auth/login
+✓ Student login: 21ECE001 Session: 2
+GET /api/auth/check session: 2 student
+GET /api/events
+✓ Events formatted: 4
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: 2 student
+GET /api/events
+✓ Events formatted: 4
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+✓ Admin events fetched: 4
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: 1 admin
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+✓ Admin events fetched: 4
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 4
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+✓ Admin events fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/users
+✓ Users fetched: 65
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 4
+✓ Admin events fetched: 4
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+✓ My registrations: 0
+GET /api/registrations/my
+✓ My registrations: 0
+POST /api/registrations
+✓ Student registered. Token: REG-TECH-SYMPOSI-003
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+POST /api/admin/add-roll-numbers
+✓ Roll numbers added: 1 skipped: 0
+GET /api/auth/check session: 27 student
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ Events formatted: 4
+✓ My registrations: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+✓ Admin events fetched: 4
+GET /api/admin/users
+✓ Users fetched: 66
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/users
+✓ Users fetched: 66
+GET /api/registrations/my
+GET /api/registrations/my
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/registrations
+✓ Registrations fetched: 5
+GET /api/admin/users
+✓ Users fetched: 66
+POST /api/registrations/guest
+✓ Guest registered. Token: REG-TECH-SYMPOSI-004
+GET /api/events
+✓ Events formatted: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 6
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/admin/users
+✓ Users fetched: 66
+GET /api/admin/registrations
+✓ Registrations fetched: 6
+GET /api/admin/password-reset-requests
+✓ Reset requests fetched: 7
+GET /api/admin/users
+✓ Users fetched: 66
+GET /api/student/profile
+GET /api/registrations/my
+GET /api/registrations/my
+GET /api/student/profile
+GET /api/admin/registrations
+✓ Registrations fetched: 6
+GET /api/events
+✓ Events formatted: 4
+✓ Admin events fetched: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/events
+✓ Events formatted: 4
+POST /api/registrations/guest
+✓ Guest registered. Token: REG-CULTURALS-002
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/student/profile
+GET /api/registrations/my
+GET /api/student/profile
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+POST /api/registrations/guest
+✓ Guest registered. Token: REG-CULTURALS-003
+GET /api/events
+✓ Events formatted: 4
+GET /api/registrations/my
+GET /api/student/profile
+GET /api/registrations/my
+GET /api/registrations/my
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ Events formatted: 4
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Admin events fetched: 4
+GET /api/admin/registrations
+✓ Registrations fetched: 8
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Admin events fetched: 4
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/admin/registrations
+✓ Registrations fetched: 8
+✓ Attendance updated: 34 → 1
+GET /api/admin/users
+✓ Users fetched: 66
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/events
+✓ Events formatted: 4
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+✓ My registrations: 1
+POST /api/registrations
+✓ Student registered. Token: REG-CULTURALS-004
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 2
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 4
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+✓ Registrations fetched: 9
+✓ Admin events fetched: 4
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Admin events fetched: 4
+✓ Admin events fetched: 4
+✓ Admin events fetched: 4
+✓ Admin events fetched: 4
+✓ Event created: 11
+✓ Admin events fetched: 5
+GET /api/events
+✓ Events formatted: 2
+POST /api/registrations/guest
+✓ Guest registered. Token: REG-WORKSHOP-AI-001
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+GET /api/registrations/my
+✓ Events formatted: 2
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+✓ Events formatted: 2
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 10
+✓ Admin events fetched: 5
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 2
+POST /api/registrations/guest
+✓ Guest registered. Token: REG-WORKSHOP-AI-002
+GET /api/events
+✓ Events formatted: 2
+✓ Registrations fetched: 11
+✓ Reset requests fetched: 7
+✓ Admin events fetched: 5
+✓ Event updated: 11
+✓ Admin events fetched: 5
+GET /api/events
+✓ Events formatted: 2
+✓ Registrations fetched: 11
+✓ Users fetched: 66
+✓ Users fetched: 66
+✓ User deleted: 66
+✓ Users fetched: 65
+✓ Admin created: lingsriram@agniclg.edu
+✓ Users fetched: 66
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: lingsriram@agniclg.edu
+GET /api/auth/check session: 67 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 11
+✓ Users fetched: 66
+✓ Users fetched: 66
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Users fetched: 66
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 11
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Users fetched: 66
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 11
+✓ Admin events fetched: 5
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Users fetched: 66
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Users fetched: 66
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 11
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 11
+✓ Admin events fetched: 5
+✓ Users fetched: 66
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 11
+✓ Admin events fetched: 5
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+PUT /api/student/profile
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: lingsriram@agniclg.edu
+GET /api/auth/check session: 67 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 11
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Admin events fetched: 5
+✓ Registrations fetched: 10
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Admin events fetched: 5
+✓ Registrations fetched: 10
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Admin events fetched: 5
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 10
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Users fetched: 66
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 10
+✓ Admin events fetched: 5
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: lingsriram@agniclg.edu
+GET /api/auth/check session: 67 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 10
+✓ Reset requests fetched: 7
+✓ Admin events fetched: 5
+✓ Registrations fetched: 10
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Registrations fetched: 10
+✓ Reset requests fetched: 7
+✓ Users fetched: 66
+✓ Users fetched: 66
+✓ Admin events fetched: 5
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 0
+✓ Quizzes fetched: 0
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/events
+✓ Events formatted: 2
+✓ Quiz created: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 2
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Question added: 1 to quiz: 1
+✓ Question added: 2 to quiz: 1
+✓ Quizzes fetched: 1
+✓ Quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+POST /api/auth/login
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Quiz attempt started: 1
+✓ Quiz submitted attempt: 1 Score: 1
+✓ Quizzes fetched: 1
+✓ Quizzes fetched: 1
+✓ Quizzes fetched: 1
+✓ Question added: 3 to quiz: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Quizzes fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Users fetched: 66
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+✓ Quizzes fetched: 1
+✓ Quizzes fetched: 1
+✓ Quizzes fetched: 1
+GET /api/student/profile
+GET /api/auth/check session: 27 student
+✓ Profile fetched for user: 27
+GET /api/events
+GET /api/registrations/my
+✓ Events formatted: 2
+✓ My registrations: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Event deleted: 6
+✓ Admin events fetched: 4
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+✓ Quizzes fetched: 1
+✓ Quizzes fetched: 1
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+✓ Quiz updated: 1
+✓ Quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+GET /api/auth/check session: 27 student
+✓ Profile fetched for user: 27
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 1
+GET /api/events
+✓ Events formatted: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/student/profile
+GET /api/student/profile
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+POST /api/auth/login
+✓ Student login: 21ECE001 Session: 2
+GET /api/auth/check session: 2 student
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 2
+POST /api/registrations
+✓ Student registered. Token: REG-WORKSHOP-AI-003
+GET /api/auth/check session: 2 student
+✓ Student quizzes fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/student/profile
+✓ Profile fetched for user: 2
+GET /api/auth/check session: 2 student
+GET /api/events
+GET /api/registrations/my
+✓ Events formatted: 2
+✓ My registrations: 3
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+✓ Quizzes fetched: 1
+✓ Quiz deleted: 1
+✓ Quizzes fetched: 0
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+✓ Reset requests fetched: 7
+✓ Admin events fetched: 4
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/events
+✓ Events formatted: 2
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 0
+GET /api/student/profile
+GET /api/auth/check session: 27 student
+✓ Profile fetched for user: 27
+GET /api/events
+GET /api/registrations/my
+✓ Events formatted: 2
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 0
+GET /api/student/profile
+GET /api/auth/check session: 27 student
+✓ Profile fetched for user: 27
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 2
+GET /api/registrations/my
+✓ My registrations: 1
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 0
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+✓ Users fetched: 66
+✓ User deleted: 67
+✓ Users fetched: 65
+✓ Reset requests fetched: 7
+✓ Admin events fetched: 4
+✓ Registrations fetched: 8
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+✓ Event updated: 11
+✓ Admin events fetched: 4
+✓ Admin events fetched: 4
+✓ Admin events fetched: 4
+✓ Registrations fetched: 8
+✓ Admin events fetched: 4
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 8
+✓ Admin events fetched: 4
+✓ Registrations fetched: 8
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 0
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+✓ Registrations fetched: 8
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 0
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+✓ Registrations fetched: 8
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 4
+✓ Event created: 12
+✓ Admin events fetched: 5
+GET /api/events
+✓ Events formatted: 3
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: 1 admin
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 8
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 0
+✓ Quizzes fetched: 0
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 0
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+GET /api/events
+✓ Events formatted: 3
+POST /api/registrations/guest
+✓ Guest registered. Token: REG-LET-S-PARTY-001
+GET /api/events
+✓ Events formatted: 3
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 3
+GET /api/student/profile
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Student quizzes fetched: 0
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 3
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 0
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+GET /api/events
+✓ Events formatted: 3
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 0
+✓ Quiz created: 2
+✓ Question added: 4
+✓ Question added: 5
+✓ Question added: 6
+✓ Quiz updated: 2
+✓ Quiz publish toggled: 2
+✓ Quizzes fetched: 1
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 1
+✓ Quiz attempt started: 2
+✓ Quiz submitted. Attempt: 2 Score: 4
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+✓ Quiz created: 3
+✓ Question added: 7
+✓ Question added: 8
+✓ Question added: 9
+✓ Question added: 10
+✓ Quiz publish toggled: 3
+✓ Quizzes fetched: 2
+✓ Quizzes fetched: 2
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 2
+✓ Student quizzes fetched: 2
+✓ Quiz attempt started: 3
+✓ Quiz submitted. Attempt: 3 Score: 3
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ Events formatted: 3
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 2
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+✓ Quizzes fetched: 2
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+POST /api/auth/login
+POST /api/auth/login
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 2
+✓ Student quizzes fetched: 2
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+✓ Quizzes fetched: 2
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Users fetched: 65
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 9
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+Loading forms routes...
+✓ Forms routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+Loading forms routes...
+✓ Forms routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/student/profile
+GET /api/auth/check session: 27 student
+✓ Profile fetched for user: 27
+GET /api/events
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+PUT /api/student/profile
+PUT /api/student/profile
+PUT /api/student/profile
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 2
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ Events formatted: 3
+✓ My registrations: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 3
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 2
+✓ Quizzes fetched: 2
+✓ Quiz deleted: 3
+✓ Quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 3
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 1
+✓ Student quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+Loading API routes...
+Loading auth routes...
+Loading events routes...
+Loading registrations routes...
+Loading admin routes...
+Loading student routes...
+Loading guest registration routes...
+Loading quiz routes...
+✓ Quiz routes loaded
+Loading forms routes...
+✓ Forms routes loaded
+✓ All routes loaded
+✓ Server running on port 3000
+✓ Session timeout: 10 minutes
+✓ Database pool connected
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 9
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 9
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 1
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 1
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+GET /api/auth/check session: 27 student
+✓ Profile fetched for user: 27
+GET /api/registrations/my
+GET /api/events
+✓ Events formatted: 1
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ Events formatted: 1
+✓ My registrations: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Events formatted: 1
+GET /api/auth/check session: undefined undefined
+GET /api/events
+✓ Events formatted: 1
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Forms fetched: 0
+✓ Form created: 1
+✓ Forms fetched: 1
+✓ Forms fetched: 1
+GET /api/student/profile
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/login
+✓ Student login: 312825106025 Session: 27
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: undefined undefined
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 1
+GET /api/registrations/my
+✓ My registrations: 1
+✓ Form response saved. Form: 1 User: 27
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+GET /api/auth/check session: 1 admin
+✓ Forms fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Reset requests fetched: 7
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 9
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+✓ Users fetched: 65
+✓ Reset requests fetched: 7
+✓ Reset requests fetched: 7
+✓ Reset requests fetched: 7
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 9
+✓ Admin events fetched: 5
+GET /api/auth/check session: undefined undefined
+POST /api/auth/admin-login
+✓ Admin login: admin@agniclg.edu
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Reset requests fetched: 7
+✓ Reset requests fetched: 7
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 9
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Forms fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 9
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Users fetched: 65
+✓ Reset requests fetched: 7
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Forms fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Forms fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Reset requests fetched: 7
+✓ Registrations fetched: 9
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Forms fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Forms fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Users fetched: 65
+GET /api/auth/check session: 1 admin
+✓ Forms fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Forms fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+✓ Registrations fetched: 9
+✓ Users fetched: 65
+✓ Reset requests fetched: 7
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 1 admin
+✓ Admin events fetched: 5
+GET /api/auth/check session: 1 admin
+✓ Quizzes fetched: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 1
+GET /api/registrations/my
+✓ My registrations: 1
+GET /api/auth/check session: 27 student
+GET /api/student/profile
+✓ Profile fetched for user: 27
+✓ Student quizzes fetched: 1
+GET /api/student/profile
+✓ Profile fetched for user: 27
+GET /api/auth/check session: 27 student
+GET /api/events
+✓ Events formatted: 1
+GET /api/registrations/my
+✓ My registrations: 1
